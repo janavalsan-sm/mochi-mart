@@ -81,21 +81,24 @@
       {{ styles }}
     "
   >
-    {% if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.show_view_all %}
-      <div class="product-recommendations__header">
-        <div class="product-recommendations__header-content">
+    {% if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.subheading != blank or section.settings.show_view_all %}
+      <div class="featured-collection__header featured-collection__header--{{ section.settings.header_alignment | default: 'left' }}">
+        <div class="featured-collection__header-content">
           {% if section.settings.eyebrow != blank %}
-            <span class="product-recommendations__eyebrow">{{ section.settings.eyebrow }}</span>
+            <span class="featured-collection__eyebrow">{{ section.settings.eyebrow }}</span>
           {% endif %}
           {% if section.settings.heading != blank %}
-            <h2 class="product-recommendations__heading">
+            <{{ section.settings.heading_size | default: 'h2' }} class="featured-collection__heading">
               {{ section.settings.heading }}
-            </h2>
+            </{{ section.settings.heading_size | default: 'h2' }}>
+          {% endif %}
+          {% if section.settings.subheading != blank %}
+            <p class="featured-collection__subheading">{{ section.settings.subheading }}</p>
           {% endif %}
         </div>
         {% if section.settings.show_view_all and section.settings.view_all_text != blank %}
           <a
-            class="product-recommendations__view-all"
+            class="featured-collection__view-all link-arrow"
             href="{{ section.settings.view_all_link | default: routes.all_products_collection_url }}"
           >
             {{ section.settings.view_all_text }}
@@ -250,66 +253,6 @@
   })();
 </script>
 
-{% stylesheet %}
-  .product-recommendations__header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-    margin-bottom: 28px;
-    flex-wrap: wrap;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .product-recommendations__header-content {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .product-recommendations__eyebrow {
-    display: block;
-    font-family: 'Fredoka', 'DM Sans', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #D32F2F;
-    margin-bottom: 8px;
-  }
-
-  .product-recommendations__heading {
-    font-family: 'Fredoka', 'DM Sans', sans-serif;
-    font-size: clamp(26px, 3.5vw, 36px);
-    font-weight: 700;
-    color: #2C1E19;
-    margin: 0;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-
-  .product-recommendations__view-all {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'Fredoka', 'DM Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    color: #D32F2F;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    transition: gap 0.2s ease, color 0.2s ease;
-    white-space: nowrap;
-    margin-bottom: 4px;
-  }
-
-  .product-recommendations__view-all:hover {
-    gap: 10px;
-    color: #B71C1C;
-  }
-{% endstylesheet %}
-
 {% schema %}
 {
   "name": "t:names.product_recommendations",
@@ -351,36 +294,82 @@
   "settings": [
     {
       "type": "header",
-      "content": "Section Header"
+      "content": "Header Settings"
     },
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "ONE MORE LITTLE THING"
+      "label": "Eyebrow / Small heading",
+      "default": "Ready to make someone's day?"
     },
     {
-      "type": "text",
+      "type": "inline_richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "You might also love"
+      "default": "Gifts with a little extra joy"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Large (h1)"
+        },
+        {
+          "value": "h2",
+          "label": "Medium (h2)"
+        },
+        {
+          "value": "h3",
+          "label": "Small (h3)"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading / Description",
+      "default": "Thoughtful picks for the just-because moments."
+    },
+    {
+      "type": "select",
+      "id": "header_alignment",
+      "label": "Header alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
     },
     {
       "type": "checkbox",
       "id": "show_view_all",
-      "label": "Show View All Link",
+      "label": "Show 'View all' link",
       "default": true
     },
     {
       "type": "text",
       "id": "view_all_text",
-      "label": "View All Text",
-      "default": "Shop all →"
+      "label": "View all link text",
+      "default": "See what's new →"
     },
     {
       "type": "url",
       "id": "view_all_link",
-      "label": "View All Link"
+      "label": "View all link URL"
+    },
+    {
+      "type": "header",
+      "content": "Recommendation Settings"
     },
     {
       "type": "product",
@@ -836,6 +825,14 @@
       "name": "t:names.product_recommendations",
       "category": "t:categories.products",
       "settings": {
+        "eyebrow": "Ready to make someone's day?",
+        "heading": "Gifts with a little extra joy",
+        "heading_size": "h2",
+        "subheading": "Thoughtful picks for the just-because moments.",
+        "header_alignment": "left",
+        "show_view_all": true,
+        "view_all_text": "See what's new →",
+        "view_all_link": "",
         "product": "{{ closest.product }}",
         "recommendation_type": "related",
         "layout_type": "grid",
@@ -853,14 +850,6 @@
         "padding-block-end": 48
       },
       "blocks": {
-        "header": {
-          "type": "text",
-          "name": "t:names.header",
-          "settings": {
-            "text": "t:html_defaults.related_product",
-            "type_preset": "h3"
-          }
-        },
         "static-product-card": {
           "type": "_product-card",
           "name": "t:names.product_card",
@@ -931,8 +920,7 @@
           },
           "block_order": ["product-card-gallery", "product_title", "price"]
         }
-      },
-      "block_order": ["header"]
+      }
     }
   ]
 }

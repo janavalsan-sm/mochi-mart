@@ -53,11 +53,62 @@
   "
   {{ block.shopify_attributes }}
 >
+  {%- liquid
+    assign is_product_page = false
+    if request.page_type == 'product' or template.name == 'product'
+      assign is_product_page = true
+    endif
+
+    assign is_main_product_section = false
+    if section.id == 'main' or section.id contains 'main-product' or section.type == 'product-information'
+      assign is_main_product_section = true
+    endif
+
+    assign show_extra_product_info = false
+    if is_product_page and is_main_product_section
+      assign show_extra_product_info = true
+    endif
+  -%}
+
+  {%- if show_extra_product_info -%}
+    <div class="product-preview-rating">
+      <span class="product-preview-rating__stars" aria-hidden="true">★★★★★</span>
+      <span class="product-preview-rating__score">4.8</span>
+      <span class="product-preview-rating__sep">·</span>
+      <span class="product-preview-rating__text">Preview rating</span>
+    </div>
+  {%- endif -%}
+
   {% render 'price',
     show_unit_price: true,
     product_resource: product_resource,
     show_sale_price_first: block_settings.show_sale_price_first
   %}
+
+  {%- if is_main_product_section -%}
+    <p class="product-tax-note muted">Inclusive of all taxes</p>
+  {%- endif -%}
+
+  {%- if show_extra_product_info -%}
+    {%- assign current_prod = product_resource | default: closest.product | default: product -%}
+    {%- assign short_desc_meta = current_prod.metafields.mochi.short_description -%}
+    {%- assign short_desc = short_desc_meta.value | default: short_desc_meta -%}
+    {%- if short_desc != blank -%}
+      <div class="product-summary-excerpt">
+        {%- if short_desc_meta.type == 'rich_text_field' -%}
+          {{ short_desc_meta | metafield_tag }}
+        {%- elsif short_desc.value != blank -%}
+          {{ short_desc.value }}
+        {%- else -%}
+          {{ short_desc }}
+        {%- endif -%}
+      </div>
+    {%- elsif current_prod.description != blank -%}
+      <div class="product-summary-excerpt">
+        {{ current_prod.description | strip_html | truncatewords: 28 }}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
 
   {% if block_settings.show_tax_info %}
     <div class="tax-note">

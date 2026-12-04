@@ -9,10 +9,10 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/mochi-mart-logo-BQBusI9F.png",
+    "logo": "shopify://shop_images/mochi-logo_9753d87e-c232-4e4c-aab3-a4e2e99fde6d.png",
     "logo_height": 80,
     "logo_height_mobile": 70,
-    "favicon": "shopify://shop_images/mochi-mart-logo-BQBusI9F.png",
+    "favicon": "shopify://shop_images/mochi-logo_9753d87e-c232-4e4c-aab3-a4e2e99fde6d.png",
     "page_text_color": "{{ settings.color_palette.foreground }}",
     "type_body_font": "dm_sans_n4",
     "type_subheading_font": "fredoka_n4",
@@ -44,8 +44,8 @@
     "type_font_h6": "subheading",
     "type_size_h6": "12",
     "type_line_height_h6": "display-loose",
-    "page_background_color": "{{ settings.color_palette.background }}",
-    "page_width": "narrow",
+    "page_background_color": "#FEFAF1",
+    "page_width": "normal",
     "page_transition_enabled": false,
     "transition_to_main_product": false,
     "card_hover_effect": "none",
@@ -88,7 +88,6 @@
     "currency_code_enabled_product_pages": false,
     "currency_code_enabled_product_cards": false,
     "currency_code_enabled_cart_items": false,
-    "currency_code_enabled_cart_total": false,
     "quick_add_background": "{{ settings.color_palette.background }}",
     "quick_add_text": "{{ settings.color_palette.foreground }}",
     "product_corner_radius": 0,
@@ -107,6 +106,23 @@
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
     "content_for_index": [],
+    "blocks": {
+      "3557650678667880288": {
+        "type": "shopify://apps/razorpay-cod-magic-checkout/blocks/magicx-script/c13c688d-5c45-4054-b95f-1edd63faa705",
+        "disabled": false,
+        "settings": {}
+      },
+      "2166187066657961218": {
+        "type": "shopify://apps/razorpay-cod-magic-checkout/blocks/review-widget-embed/c13c688d-5c45-4054-b95f-1edd63faa705",
+        "disabled": true,
+        "settings": {
+          "enable_reviews": true,
+          "enable_star_rating": true,
+          "primary_color": "",
+          "star_color": ""
+        }
+      }
+    },
     "color_schemes": {
       "scheme-1": {
         "settings": {
@@ -662,7 +678,6 @@
       "currency_code_enabled_product_pages": false,
       "currency_code_enabled_product_cards": false,
       "currency_code_enabled_cart_items": false,
-      "currency_code_enabled_cart_total": false,
       "quick_add_background": "{{ settings.color_palette.background }}",
       "quick_add_text": "{{ settings.color_palette.foreground }}",
       "product_corner_radius": 0,

@@ -26,6 +26,7 @@
 
 {% render 'deferred-media-product-model-styles' %}
 {% render 'deferred-media-video-styles' %}
+{{ 'product-page-custom.css' | asset_url | stylesheet_tag }}
 
 {% if section.settings.enable_sticky_add_to_cart %}
   {% render 'fly-to-cart-styles' %}
@@ -182,6 +183,10 @@
   product_details: product_details,
   additional_blocks: additional_blocks
 %}
+
+{%- if request.page_type == 'product' or template.name == 'product' -%}
+  {% render 'product-the-little-details', product: closest.product %}
+{%- endif -%}
 
 {% stylesheet %}
   .sticky-add-to-cart__bar {

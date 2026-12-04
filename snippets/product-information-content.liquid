@@ -94,6 +94,17 @@
     {% assign product_href = '#ProductInformation-' | append: section_id %}
     {% render 'skip-to-content-link', href: product_href, text: 'accessibility.skip_to_product_info' %}
   {% endif %}
+
+  {%- if request.page_type == 'product' or template.name == 'product' -%}
+    <nav class="product-breadcrumbs muted" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span class="product-breadcrumbs__sep">/</span>
+      <a href="{{ routes.all_products_collection_url }}">Shop</a>
+      <span class="product-breadcrumbs__sep">/</span>
+      <span class="product-breadcrumbs__current" aria-current="page">{{ product.title }}</span>
+    </nav>
+  {%- endif -%}
+
   <product-component
     class="{{ product_grid_class }}"
     data-product-grid-content

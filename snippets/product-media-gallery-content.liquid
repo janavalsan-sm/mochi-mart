@@ -375,6 +375,21 @@
                 assign media_sizes = sizes
               endif
           -%}
+          {% if forloop.first %}
+            {%- liquid
+              assign badge_label = ''
+              if selected_product.tags contains 'bestseller' or selected_product.tags contains 'Bestseller'
+                assign badge_label = 'BESTSELLER'
+              elsif selected_product.tags contains 'new' or selected_product.tags contains 'New'
+                assign badge_label = 'NEW'
+              else
+                assign badge_label = 'BESTSELLER'
+              endif
+            -%}
+            {%- if badge_label != blank -%}
+              <span class="product-gallery__bestseller-badge">{{ badge_label }}</span>
+            {%- endif -%}
+          {% endif %}
           {% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
             <div
               class="product-media-constraint-wrapper">

@@ -1,0 +1,99 @@
+{%- doc -%}
+  Renders the full-width white section "The little details." with two-column layout:
+  left column with eyebrow/heading/subheading, right column with the 3 line-divided accordions.
+  @param {object} product - The product object
+{%- enddoc -%}
+
+<section class="product-the-little-details-section">
+  <div class="product-the-little-details__container">
+    <div class="product-the-little-details__intro">
+      <span class="product-the-little-details__eyebrow">A CLOSER LOOK</span>
+      <h2 class="product-the-little-details__heading">The little details.</h2>
+      <p class="product-the-little-details__subheading">
+        Take a closer look at {{ product.title | downcase }} before adding it to your bag.
+      </p>
+    </div>
+
+    <div class="product-the-little-details__accordions">
+      <details class="detail-accordion" name="product-the-little-details">
+        <summary>
+          <span>About this find</span>
+          <span class="detail-accordion__toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="detail-accordion__body">
+          <p class="detail-accordion__desc">
+            {%- assign short_desc = product.metafields.mochi.short_description.value | default: product.metafields.mochi.short_description -%}
+            {%- if short_desc != blank -%}
+              {{ short_desc | strip_html }}
+            {%- elsif product.description != blank -%}
+              {{ product.description | strip_html }}
+            {%- else -%}
+              A dreamy pen set with shimmering crystal-style toppers for an extra-special writing moment.
+            {%- endif -%}
+          </p>
+          <div class="detail-accordion__meta-table">
+            <div class="detail-accordion__meta-row">
+              <span class="detail-accordion__meta-label">Category</span>
+              <span class="detail-accordion__meta-value">{{ product.type | default: 'Cute Pens' }}</span>
+            </div>
+            <div class="detail-accordion__meta-row">
+              <span class="detail-accordion__meta-label">Status</span>
+              <span class="detail-accordion__meta-value">Available in preview</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="detail-accordion" name="product-the-little-details">
+        <summary>
+          <span>Shipping &amp; returns</span>
+          <span class="detail-accordion__toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="detail-accordion__body">
+          <p>This is a storefront preview. The ₹999 free-shipping offer is illustrative; delivery times, fees and return terms will be confirmed when the shop goes live. <a href="{{ routes.root_url }}pages/contact">Contact us</a> with questions.</p>
+        </div>
+      </details>
+
+      <details class="detail-accordion" name="product-the-little-details">
+        <summary>
+          <span>Product information</span>
+          <span class="detail-accordion__toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="detail-accordion__body">
+          {%- if product.description != blank -%}
+            <div class="rte">{{ product.description }}</div>
+          {%- else -%}
+            <p>Imagery and descriptions show a sample product range. Exact sizes, materials, ingredients and other specifications will be added with the live product catalog. Please check those details before purchasing when the shop launches.</p>
+          {%- endif -%}
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function() {
+    function initProductAccordions() {
+      var accordions = document.querySelectorAll('.product-the-little-details__accordions details.detail-accordion');
+      if (!accordions || accordions.length === 0) return;
+      accordions.forEach(function(detail) {
+        if (detail.dataset.exclusiveAccordionBound === 'true') return;
+        detail.dataset.exclusiveAccordionBound = 'true';
+        detail.addEventListener('toggle', function() {
+          if (this.open) {
+            accordions.forEach(function(other) {
+              if (other !== detail && other.open) {
+                other.open = false;
+              }
+            });
+          }
+        });
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initProductAccordions);
+    } else {
+      initProductAccordions();
+    }
+  })();
+</script>

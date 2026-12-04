@@ -129,7 +129,10 @@
             {% endif %}
           >
             <summary class="cart-discount__summary">
-              <span class="cart-discount__label cart-primary-typography">{{ 'content.discount' | t }}</span>
+              <span class="cart-discount__label cart-primary-typography">
+                <span class="cart-discount__label-icon">🏷️</span>
+                <span>{{ 'content.discount' | t }}</span>
+              </span>
 
               <span class="cart-totals__icon">
                 {{- 'icon-plus.svg' | inline_asset_content -}}
@@ -155,22 +158,24 @@
                       >
                         {{- 'accessibility.discount' | t -}}
                       </label>
-                      <input
-                        id="cart-discount"
-                        class="cart-discount__input"
-                        type="text"
-                        name="discount"
-                        size="8"
-                        placeholder="{{ 'content.discount_code' | t }}"
-                        required
-                        data-skip-node-update
-                      >
-                      <button
-                        type="submit"
-                        class="button cart-discount__button"
-                      >
-                        {{ 'actions.apply' | t }}
-                      </button>
+                      <div class="cart-discount__input-wrap">
+                        <input
+                          id="cart-discount"
+                          class="cart-discount__input"
+                          type="text"
+                          name="discount"
+                          size="8"
+                          placeholder="{{ 'content.discount_code' | t }}"
+                          required
+                          data-skip-node-update
+                        >
+                        <button
+                          type="submit"
+                          class="cart-discount__button"
+                        >
+                          {{ 'actions.apply' | t }}
+                        </button>
+                      </div>
                     </form>
                   </div>
                   <div
@@ -226,7 +231,7 @@
   {% endif %}
 
   {%- liquid
-    assign total_price = cart.total_price | money | remove: 'INR' | strip
+    assign total_price = cart.total_price | money | remove: 'INR' | remove: 'inr' | strip
   -%}
 
   <div class="cart-totals__container{% if settings.show_installments %} cart-totals__container--has-installments{% endif %}">
@@ -235,11 +240,7 @@
       role="status"
     >
       <span class="cart-totals__total-label cart-primary-typography">
-        {%- if section_id == 'cart-drawer-section' -%}
-          Subtotal
-        {%- else -%}
-          {{ 'content.cart_estimated_total' | t }}
-        {%- endif -%}
+        Subtotal
       </span>
       <text-component
         ref="cartTotal"
@@ -525,6 +526,13 @@
     @media screen and (min-width: 750px) {
       margin-block-start: var(--margin-3xs);
     }
+  }
+
+  .cart-discount__input-wrap {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: var(--padding-xs);
   }
 
   .cart-discount__input {

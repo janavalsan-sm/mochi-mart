@@ -257,6 +257,12 @@
   {%- endif -%}
 </span>
 
+{%- if request.page_type == 'product' or template.name == 'product' -%}
+  {%- unless section.id == 'quick-add' or section.id contains 'quick-add' -%}
+    {% render 'product-perks-and-accordions', product: product %}
+  {%- endunless -%}
+{%- endif -%}
+
 {% if block_settings.show_pickup_availability or block_settings.show_physical_stores %}
   <script
     src="{{ 'local-pickup.js' | asset_url }}"
