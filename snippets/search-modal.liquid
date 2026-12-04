@@ -8,6 +8,7 @@
 {% render 'pills-styles' %}
 {% render 'dialog-styles' %}
 {% render 'predictive-search-styles' %}
+{{ 'search-modal-custom.css' | asset_url | stylesheet_tag }}
 
 <script
   src="{{ 'dialog.js' | asset_url }}"
@@ -77,7 +78,7 @@
               aria-haspopup="listbox"
               aria-autocomplete="list"
               autocomplete="off"
-              placeholder="{{ 'content.search_input_placeholder' | t }}"
+              placeholder="Search plushies, cute pens, stationery, gifts..."
               ref="searchInput"
               on:input="/search"
               on:keydown="/onSearchKeyDown"

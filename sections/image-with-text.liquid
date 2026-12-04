@@ -153,27 +153,16 @@
           {%- endif -%}
 
           {%- comment -%} Optional Mascot Character {%- endcomment -%}
-          {%- if section.settings.show_mascot -%}
+          {%- if section.settings.show_mascot and section.settings.mascot_image != blank -%}
             <div class="mochi-iwt__mascot-inline">
-              {%- if section.settings.mascot_image != blank -%}
-                {{
-                  section.settings.mascot_image
-                  | image_url: width: 300
-                  | image_tag:
-                    loading: 'lazy',
-                    class: section.settings.mascot_animation,
-                    alt: 'Mochi Mascot'
-                }}
-              {%- else -%}
-                <img
-                  src="{{ 'mascot.png' | asset_url }}"
-                  alt="Mochi Mascot"
-                  loading="lazy"
-                  class="{{ section.settings.mascot_animation | default: 'mascot-bob' }}"
-                  width="110"
-                  height="110"
-                >
-              {%- endif -%}
+              {{
+                section.settings.mascot_image
+                | image_url: width: 300
+                | image_tag:
+                  loading: 'lazy',
+                  class: section.settings.mascot_animation,
+                  alt: 'Mochi Mascot'
+              }}
             </div>
           {%- endif -%}
 
@@ -190,24 +179,8 @@
                 class: 'mochi-iwt__img',
                 alt: section.settings.image_alt | default: section.settings.heading | escape
             }}
-          {%- elsif section.settings.fallback_image != blank -%}
-            <img
-              src="{{ section.settings.fallback_image | asset_url }}"
-              alt="{{ section.settings.image_alt | default: section.settings.heading | escape }}"
-              loading="lazy"
-              class="mochi-iwt__img"
-              width="800"
-              height="800"
-            >
           {%- else -%}
-            <img
-              src="{{ 'gift.jpg' | asset_url }}"
-              alt="{{ section.settings.image_alt | default: 'Little treats for every mood' | escape }}"
-              loading="lazy"
-              class="mochi-iwt__img"
-              width="800"
-              height="800"
-            >
+            {{ 'image' | placeholder_svg_tag: 'mochi-iwt__img placeholder-svg' }}
           {%- endif -%}
         </div>
 
@@ -803,13 +776,6 @@
     },
     {
       "type": "text",
-      "id": "fallback_image",
-      "label": "Theme asset fallback filename",
-      "default": "gift.jpg",
-      "info": "Filename of image in theme assets (e.g. gift.jpg)"
-    },
-    {
-      "type": "text",
       "id": "image_alt",
       "label": "Image alt text",
       "default": "Little treats for every mood - cute gift box"
@@ -921,7 +887,6 @@
         "heading_highlight": "every mood.",
         "text": "<p>For the thank-yous, the just-becauses, and the days that need something sweet. There's always a reason to treat someone (including you).</p>",
         "button_label": "Find the perfect gift",
-        "fallback_image": "gift.jpg",
         "padding_top": 32,
         "padding_bottom": 32
       }

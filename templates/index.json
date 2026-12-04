@@ -15,8 +15,8 @@
         "slide_U7t3xb": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Mochi_Mart_s_Cute_Essentials.png",
-            "mobile_image": "shopify://shop_images/Cute_Essentials_for_Happy_Days.png",
+            "image": "shopify://shop_images/WhatsApp_Image_2026-11-29_at_9.57.31_PM_1.jpg",
+            "mobile_image": "shopify://shop_images/Mochi_Mart_Diary_Gift_Box_1.png",
             "heading": "",
             "heading_size": "h2",
             "subheading": "",
@@ -33,9 +33,10 @@
         },
         "slide_YFQwR6": {
           "type": "slide",
+          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Friends_for_Every_Mood.png",
-            "mobile_image": "shopify://shop_images/Plush_Pals_for_Every_Mood.png",
+            "image": "shopify://shop_images/Cute_Novelty_Containers_Collection_1.png",
+            "mobile_image": "shopify://shop_images/Cute_Novelty_Containers_Collection.png",
             "heading": "",
             "heading_size": "h2",
             "subheading": "",
@@ -105,7 +106,7 @@
           "type": "feature",
           "settings": {
             "icon": "truck",
-            "text": "Preview shipping offer: over ₹999",
+            "text": "Preview shipping offer: over ₹599",
             "link": ""
           }
         },
@@ -162,10 +163,18 @@
     "collection_tiles": {
       "type": "collection-tiles",
       "blocks": {
+        "tile_10": {
+          "type": "collection",
+          "settings": {
+            "collection": "desk-decor",
+            "title": "",
+            "card_bg": "#fdf4e9"
+          }
+        },
         "tile_1": {
           "type": "collection",
           "settings": {
-            "collection": "accessories",
+            "collection": "boxes-pouches",
             "title": "",
             "card_bg": "#fce4ec"
           }
@@ -173,7 +182,7 @@
         "tile_2": {
           "type": "collection",
           "settings": {
-            "collection": "cute-finds",
+            "collection": "calculators",
             "title": "",
             "card_bg": "#fcf1e5"
           }
@@ -181,7 +190,7 @@
         "tile_3": {
           "type": "collection",
           "settings": {
-            "collection": "cute-pens",
+            "collection": "lamps-fans",
             "title": "",
             "card_bg": "#faeee5"
           }
@@ -189,7 +198,7 @@
         "tile_4": {
           "type": "collection",
           "settings": {
-            "collection": "gift-sets",
+            "collection": "pen-holders",
             "title": "",
             "card_bg": "#e8e0f5"
           }
@@ -197,7 +206,7 @@
         "tile_5": {
           "type": "collection",
           "settings": {
-            "collection": "key-chains",
+            "collection": "pens-pencils",
             "title": "",
             "card_bg": "#f8e2e9"
           }
@@ -205,7 +214,7 @@
         "tile_6": {
           "type": "collection",
           "settings": {
-            "collection": "plush-toys",
+            "collection": "water-bottles-cups",
             "title": "",
             "card_bg": "#dfd7f5"
           }
@@ -213,7 +222,7 @@
         "tile_7": {
           "type": "collection",
           "settings": {
-            "collection": "stationery",
+            "collection": "piggy-banks",
             "title": "",
             "card_bg": "#e3def7"
           }
@@ -221,7 +230,7 @@
         "tile_8": {
           "type": "collection",
           "settings": {
-            "collection": "surprise-boxes",
+            "collection": "tumblers-mugs",
             "title": "",
             "card_bg": "#eaf3e9"
           }
@@ -229,21 +238,14 @@
         "tile_9": {
           "type": "collection",
           "settings": {
-            "collection": "note-books",
+            "collection": "calculators",
             "title": "",
             "card_bg": "#fdf0e6"
-          }
-        },
-        "tile_10": {
-          "type": "collection",
-          "settings": {
-            "collection": "stickers",
-            "title": "",
-            "card_bg": "#fdf4e9"
           }
         }
       },
       "block_order": [
+        "tile_10",
         "tile_1",
         "tile_2",
         "tile_3",
@@ -252,8 +254,7 @@
         "tile_6",
         "tile_7",
         "tile_8",
-        "tile_9",
-        "tile_10"
+        "tile_9"
       ],
       "settings": {
         "eyebrow": "FIND YOUR HAPPY PLACE",
@@ -608,7 +609,6 @@
         "edit_1": {
           "type": "edit_card",
           "settings": {
-            "fallback_image": "banner-stationery.jpg",
             "title": "The collecting shelf",
             "text": "Little surprises and keepsakes worth hunting for.",
             "link_text": "Shop the edit →",
@@ -619,7 +619,6 @@
         "edit_2": {
           "type": "edit_card",
           "settings": {
-            "fallback_image": "banner-cute.jpg",
             "title": "The happy desk",
             "text": "A fresh little reason to love your to-do list.",
             "link_text": "Shop the edit →",
@@ -630,7 +629,6 @@
         "edit_3": {
           "type": "edit_card",
           "settings": {
-            "fallback_image": "banner-plush.jpg",
             "title": "The cozy corner",
             "text": "Plush friends made for everyday company.",
             "link_text": "Shop the edit →",
@@ -867,7 +865,6 @@
         "button_bg_color": "#d32f2f",
         "button_text_color": "#ffffff",
         "button_hover_bg_color": "#b71c1c",
-        "fallback_image": "gift.jpg",
         "image_alt": "Little treats for every mood - cute gift box",
         "image_fit": "cover",
         "image_min_height_desktop": 440,
@@ -996,7 +993,6 @@
         "moment_1": {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-1.jpg",
             "alt_text": "Cute crystal pens",
             "link": ""
           }
@@ -1004,7 +1000,6 @@
         "moment_2": {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-2.jpg",
             "alt_text": "Bunny and cat pens",
             "link": ""
           }
@@ -1012,7 +1007,6 @@
         "moment_3": {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-3.jpg",
             "alt_text": "Pink fluffy plush",
             "link": ""
           }
@@ -1020,7 +1014,6 @@
         "moment_4": {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-4.jpg",
             "alt_text": "Pink gift set box",
             "link": ""
           }
@@ -1028,7 +1021,6 @@
         "moment_5": {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-5.jpg",
             "alt_text": "Hooded bunny plush",
             "link": ""
           }
@@ -1036,7 +1028,6 @@
         "moment_6": {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-6.jpg",
             "alt_text": "Pastel washi tape & stickers",
             "link": ""
           }

@@ -127,8 +127,8 @@
         "show_story": true,
         "story_eyebrow": "Who we are",
         "story_heading": "Born from a love of all things cute",
-        "story_text": "<p>Mochi Mart started as a passion project — a small shop dedicated to bringing adorable, high-quality stationery, plushies, and gifts to everyone who believes life is better with a little more kawaii.</p><p>Every item in our collection is handpicked to spark joy, from fluffy plush companions to the prettiest notebooks you’ll ever own.</p>",
-        "story_image": "shopify://shop_images/toy-product-8.jpg",
+        "story_text": "<p>Mochi Mart started as a passion project — a small shop dedicated to bringing adorable, high-quality stationery, plushies, and gifts to everyone who believes life is better with a little more kawaii.</p><p>Every item in our collection is handpicked to spark joy, from fluffy plush companions to the prettiest notebooks you'll ever own. We carefully select products that combine adorable designs, lovely details, and quality you can feel, so every purchase feels like opening a little bundle of happiness.</p><p>Thank you for being part of our journey and supporting our little shop. Every order, every visit, and every kind word means so much to us.</p><p><strong>Mochi Mart — Little things. Big smiles. A whole lot of kawaii.</strong> 💗</p>",
+        "story_image": "shopify://shop_images/toy-product-8.jxl",
         "story_image_position": "right",
         "story_panel_preset": "butter",
         "values_heading": "What we stand for",
@@ -176,13 +176,14 @@
         "reviews_autoplay_delay": 4000,
         "reviews_loop_enabled": false,
         "show_faq": true,
+        "faq_layout": "centered",
         "faq_eyebrow": "Got questions?",
         "faq_heading": "We've got answers",
         "faq_subtitle": "Quick answers to common questions about orders, shipping, and returns. Can't find what you're looking for?",
         "faq_cta_label": "Contact us",
         "faq_cta_link": "/pages/contact",
         "padding_top": 12,
-        "padding_bottom": 60
+        "padding_bottom": 0
       }
     }
   },

@@ -103,24 +103,9 @@
                       class: 'social-moments__tile-img',
                       alt: block.settings.alt_text | default: section.settings.heading | escape
                   }}
-                {%- elsif block.settings.fallback_image != blank -%}
-                  <img
-                    src="{{ block.settings.fallback_image | asset_url }}"
-                    alt="{{ block.settings.alt_text | default: 'Mochi Mart Moment' | escape }}"
-                    loading="lazy"
-                    class="social-moments__tile-img"
-                    width="400"
-                    height="400"
-                  >
                 {%- else -%}
-                  <img
-                    src="{{ 'cat-1.jpg' | asset_url }}"
-                    alt="Mochi Mart Moment"
-                    loading="lazy"
-                    class="social-moments__tile-img"
-                    width="400"
-                    height="400"
-                  >
+                  {%- assign placeholder_index = forloop.index | modulo: 6 | plus: 1 -%}
+                  {{ 'collection-' | append: placeholder_index | placeholder_svg_tag: 'social-moments__tile-img placeholder-svg' }}
                 {%- endif -%}
               </div>
 
@@ -141,27 +126,16 @@
       {%- endif -%}
 
       {%- comment -%} Mascot Doll Character {%- endcomment -%}
-      {%- if section.settings.show_mascot -%}
+      {%- if section.settings.show_mascot and section.settings.mascot_image != blank -%}
         <div class="social-moments__mascot-wrapper">
-          {%- if section.settings.mascot_image != blank -%}
-            {{
-              section.settings.mascot_image
-              | image_url: width: 300
-              | image_tag:
-                loading: 'lazy',
-                class: 'social-moments__mascot mascot-peek',
-                alt: 'Mochi Mascot'
-            }}
-          {%- else -%}
-            <img
-              src="{{ 'mascot.png' | asset_url }}"
-              alt="Mochi Mascot"
-              loading="lazy"
-              class="social-moments__mascot mascot-peek"
-              width="140"
-              height="140"
-            >
-          {%- endif -%}
+          {{
+            section.settings.mascot_image
+            | image_url: width: 300
+            | image_tag:
+              loading: 'lazy',
+              class: 'social-moments__mascot mascot-peek',
+              alt: 'Mochi Mascot'
+          }}
         </div>
       {%- endif -%}
     </div>
@@ -194,6 +168,7 @@
 
   .social-moments__outer {
     max-width: var(--page-width, 1360px);
+    width: 100%;
     margin: 0 auto;
     padding: 0 16px;
     position: relative;
@@ -636,12 +611,6 @@
         },
         {
           "type": "text",
-          "id": "fallback_image",
-          "label": "Theme asset fallback filename",
-          "default": "cat-1.jpg"
-        },
-        {
-          "type": "text",
           "id": "alt_text",
           "label": "Alt text",
           "default": "Cute stationery find"
@@ -662,42 +631,36 @@
         {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-1.jpg",
             "alt_text": "Cute crystal pens"
           }
         },
         {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-2.jpg",
             "alt_text": "Bunny and cat pens"
           }
         },
         {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-3.jpg",
             "alt_text": "Pink fluffy plush"
           }
         },
         {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-4.jpg",
             "alt_text": "Pink gift set box"
           }
         },
         {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-5.jpg",
             "alt_text": "Hooded bunny plush"
           }
         },
         {
           "type": "image",
           "settings": {
-            "fallback_image": "cat-6.jpg",
             "alt_text": "Pastel washi tape & stickers"
           }
         }

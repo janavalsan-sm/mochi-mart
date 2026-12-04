@@ -67,15 +67,7 @@
         style: logo_style
       %}
     {%- else -%}
-      <img
-        src="{{ 'mochi-logo.png' | asset_url }}"
-        alt="{{ shop.name }}"
-        width="240"
-        height="96"
-        class="header-logo__image"
-        style="height: {{ settings.logo_height | default: 80 }}px; width: auto; max-width: 100%; object-fit: contain;"
-        loading="eager"
-      >
+      <span class="header-logo__text">{{ shop.name }}</span>
     {%- endif -%}
   </span>
 

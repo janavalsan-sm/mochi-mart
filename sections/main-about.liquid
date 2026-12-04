@@ -85,7 +85,7 @@
   .about-section-{{ section.id }} {
     background-color: {{ section.settings.outer_bg_color | default: '#FEFAF1' }};
     padding-top: {{ section.settings.padding_top | default: 12 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | default: 60 }}px;
+    padding-bottom: {% if section.settings.padding_bottom != blank %}{{ section.settings.padding_bottom }}px{% else %}0px{% endif %};
     width: 100%;
   }
 
@@ -724,7 +724,7 @@
 
   /* ── FAQ Section (Airy, Spacious & Free) ────────── */
   .about-faq-{{ section.id }} {
-    margin: clamp(52px, 7vw, 96px) auto clamp(60px, 8vw, 100px);
+    margin: clamp(40px, 5vw, 64px) auto clamp(16px, 2.5vw, 28px);
     max-width: 1200px;
     padding: 0 clamp(16px, 3.5vw, 32px);
     box-sizing: border-box;
@@ -819,7 +819,8 @@
   }
 
   .about-faq__footer-cta {
-    margin-top: clamp(32px, 4.5vw, 48px);
+    margin-top: clamp(20px, 2.5vw, 28px);
+    margin-bottom: 0;
     text-align: center;
     width: 100%;
   }

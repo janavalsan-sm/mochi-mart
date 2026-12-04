@@ -2,6 +2,7 @@
 
 {% render 'pills-styles' %}
 {% render 'predictive-search-styles' %}
+{{ 'search-modal-custom.css' | asset_url | stylesheet_tag }}
 
 {%- if predictive_search.performed or search.performed -%}
   <div

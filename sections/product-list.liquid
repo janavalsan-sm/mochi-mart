@@ -140,11 +140,20 @@
       >
         {%- assign pastel_palette = '#fce4ec,#e8e0f5,#faeee5,#f8e2e9,#e3def7,#fdf4e9,#eaf3e9,#fef9e7' | split: ',' -%}
         {%- assign featured_collection = section.settings.collection -%}
-        {%- if featured_collection == blank -%}
-          {%- assign featured_collection = collections.all -%}
+        {%- if featured_collection == blank or featured_collection.products.size == 0 -%}
+          {%- if collections['all'] != blank and collections['all'].products.size > 0 -%}
+            {%- assign featured_collection = collections['all'] -%}
+          {%- endif -%}
         {%- endif -%}
 
-        {% if featured_collection != blank and featured_collection.products_count > 0 %}
+        {%- assign has_products = false -%}
+        {%- if featured_collection != blank and featured_collection.products.size > 0 -%}
+          {%- assign has_products = true -%}
+        {%- elsif featured_collection != blank and featured_collection.all_products_count > 0 -%}
+          {%- assign has_products = true -%}
+        {%- endif -%}
+
+        {% if has_products %}
           {% for product in featured_collection.products limit: max_items %}
             {%- assign bg_index = forloop.index0 | modulo: 8 -%}
             {%- assign pastel_bg = pastel_palette[bg_index] -%}

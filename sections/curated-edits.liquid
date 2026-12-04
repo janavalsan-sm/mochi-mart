@@ -88,27 +88,16 @@
           {% endif %}
         </div>
 
-        {% if section.settings.show_mascot %}
+        {% if section.settings.show_mascot and section.settings.mascot_image != blank %}
           <div class="curated-edits__mascot-wrapper">
-            {% if section.settings.mascot_image != blank %}
-              {{
-                section.settings.mascot_image
-                | image_url: width: 300
-                | image_tag:
-                  loading: 'lazy',
-                  class: 'curated-edits__mascot mascot-bob',
-                  alt: 'Mochi Mascot'
-              }}
-            {% else %}
-              <img
-                src="{{ 'mascot.png' | asset_url }}"
-                alt="Mochi Mascot"
-                class="curated-edits__mascot{% if section.settings.animate_mascot %} mascot-bob{% endif %}"
-                width="{{ section.settings.mascot_size | default: 110 }}"
-                height="{{ section.settings.mascot_size | default: 110 }}"
-                loading="lazy"
-              >
-            {% endif %}
+            {{
+              section.settings.mascot_image
+              | image_url: width: 300
+              | image_tag:
+                loading: 'lazy',
+                class: 'curated-edits__mascot mascot-bob',
+                alt: 'Mochi Mascot'
+            }}
           </div>
         {% endif %}
       </div>
@@ -152,7 +141,6 @@
             {%- if section.blocks.size > 0 -%}
               {%- for block in section.blocks -%}
                 {% liquid
-                  assign fallback = block.settings.fallback_image | default: 'banner-stationery.jpg'
                   assign img = block.settings.image
                 %}
                 <div
@@ -178,14 +166,7 @@
                             alt: block.settings.title
                         }}
                       {% else %}
-                        <img
-                          src="{{ fallback | asset_url }}"
-                          alt="{{ block.settings.title | escape }}"
-                          class="curated-edit-card__image"
-                          width="600"
-                          height="600"
-                          loading="lazy"
-                        >
+                        {{ 'collection-1' | placeholder_svg_tag: 'curated-edit-card__image placeholder-svg' }}
                       {% endif %}
                       <div
                         class="curated-edit-card__overlay"
@@ -210,10 +191,8 @@
                 </div>
               {%- endfor -%}
             {%- else -%}
-              {%- comment -%} Default 3 cards if no blocks yet {%- endcomment -%}
-              {%- assign default_edits = 'The collecting shelf|Little surprises and keepsakes worth hunting for.|banner-stationery.jpg,The happy desk|A fresh little reason to love your to-do list.|banner-cute.jpg,The cozy corner|Plush friends made for everyday company.|banner-plush.jpg' | split: ',' -%}
-              {%- for item in default_edits -%}
-                {%- assign parts = item | split: '|' -%}
+              {%- for i in (1..3) -%}
+                {%- assign placeholder_index = 'collection-' | append: i -%}
                 <div class="{% if desktop_slider or mobile_slider %}swiper-slide{% endif %} curated-edits__item">
                   <a
                     href="{{ routes.all_products_collection_url }}"
@@ -224,19 +203,12 @@
                     "
                   >
                     <div class="curated-edit-card__media">
-                      <img
-                        src="{{ parts[2] | asset_url }}"
-                        alt="{{ parts[0] | escape }}"
-                        class="curated-edit-card__image"
-                        width="600"
-                        height="600"
-                        loading="lazy"
-                      >
+                      {{ placeholder_index | placeholder_svg_tag: 'curated-edit-card__image placeholder-svg' }}
                       <div class="curated-edit-card__overlay"></div>
                     </div>
                     <div class="curated-edit-card__content">
-                      <h3 class="curated-edit-card__title">{{ parts[0] }}</h3>
-                      <p class="curated-edit-card__text">{{ parts[1] }}</p>
+                      <h3 class="curated-edit-card__title">Collection {{ i }}</h3>
+                      <p class="curated-edit-card__text">Add content in the theme editor.</p>
                       <span class="curated-edit-card__link">Shop the edit →</span>
                     </div>
                   </a>
@@ -925,18 +897,6 @@
           "label": "Card image"
         },
         {
-          "type": "select",
-          "id": "fallback_image",
-          "label": "Fallback theme image file",
-          "options": [
-            { "value": "banner-stationery.jpg", "label": "Stationery & stickers (The collecting shelf)" },
-            { "value": "banner-cute.jpg", "label": "Cute strawberry pens (The happy desk)" },
-            { "value": "banner-plush.jpg", "label": "Fluffy plush bunny (The cozy corner)" },
-            { "value": "gift.jpg", "label": "Gift box" }
-          ],
-          "default": "banner-stationery.jpg"
-        },
-        {
           "type": "text",
           "id": "title",
           "label": "Card heading",
@@ -981,8 +941,7 @@
           "settings": {
             "title": "The collecting shelf",
             "text": "Little surprises and keepsakes worth hunting for.",
-            "link_text": "Shop the edit →",
-            "fallback_image": "banner-stationery.jpg"
+            "link_text": "Shop the edit →"
           }
         },
         {
@@ -990,8 +949,7 @@
           "settings": {
             "title": "The happy desk",
             "text": "A fresh little reason to love your to-do list.",
-            "link_text": "Shop the edit →",
-            "fallback_image": "banner-cute.jpg"
+            "link_text": "Shop the edit →"
           }
         },
         {
@@ -999,8 +957,7 @@
           "settings": {
             "title": "The cozy corner",
             "text": "Plush friends made for everyday company.",
-            "link_text": "Shop the edit →",
-            "fallback_image": "banner-plush.jpg"
+            "link_text": "Shop the edit →"
           }
         }
       ]

@@ -543,14 +543,7 @@
             </a>
           {%- else -%}
             <a href="{{ routes.root_url }}" class="footer-logo-link" aria-label="{{ shop.name }}">
-              <img
-                src="{{ 'mochi-logo.png' | asset_url }}"
-                alt="{{ shop.name }}"
-                width="{{ footer_logo_width }}"
-                height="auto"
-                class="footer-logo"
-                loading="lazy"
-              >
+              <span class="footer-logo-text">{{ shop.name }}</span>
             </a>
           {%- endif -%}
         </div>
@@ -622,7 +615,7 @@
                 {%- elsif menu_obj != blank and menu_obj.title != blank -%}
                   {{ menu_obj.title | upcase }}
                 {%- else -%}
-                  MENU
+                  {{ 'sections.footer.menu' | t | default: 'MENU' }}
                 {%- endif -%}
               {%- endcapture -%}
               <div class="footer-menu-col" {{ block.shopify_attributes }}>
@@ -640,8 +633,8 @@
                       </span>
                     </summary>
                     <div class="details-content footer-menu-content">
-                      <ul class="footer-menu-list" role="list">
-                        {%- if menu_obj != blank and menu_obj.links.size > 0 -%}
+                      {%- if menu_obj != blank and menu_obj.links.size > 0 -%}
+                        <ul class="footer-menu-list" role="list">
                           {%- for link in menu_obj.links -%}
                             <li>
                               <a href="{{ link.url }}" class="footer-menu-link">
@@ -649,12 +642,8 @@
                               </a>
                             </li>
                           {%- endfor -%}
-                        {%- else -%}
-                          <li><a href="{{ routes.all_products_collection_url }}" class="footer-menu-link">Shop all</a></li>
-                          <li><a href="{{ routes.all_products_collection_url }}" class="footer-menu-link">New arrivals</a></li>
-                          <li><a href="{{ routes.all_products_collection_url }}" class="footer-menu-link">Best sellers</a></li>
-                        {%- endif -%}
-                      </ul>
+                        </ul>
+                      {%- endif -%}
                     </div>
                   </details>
                 {%- endcapture -%}
@@ -667,65 +656,42 @@
                 %}
               </div>
             {%- endfor -%}
-          {%- else -%}
-            {%- comment -%} Default fallback if no blocks have been added yet {%- endcomment -%}
-            {%- assign default_menus = 'SHOP,MORE,SUPPORT' | split: ',' -%}
-            {%- for def_title in default_menus -%}
-              <div class="footer-menu-col">
-                {%- capture accordion_children -%}
-                  <details
-                    class="footer-menu-details"
-                    {% if open_mobile %}
-                      open
-                    {% endif %}
-                  >
-                    <summary class="footer-menu-summary">
-                      <span class="footer-col-title">{{ def_title }}</span>
-                      <span class="svg-wrapper icon-caret icon-animated" aria-hidden="true">
-                        {{- 'icon-caret.svg' | inline_asset_content -}}
-                      </span>
-                    </summary>
-                    <div class="details-content footer-menu-content">
-                      <ul class="footer-menu-list" role="list">
-                        {%- if def_title == 'SHOP' -%}
-                          {%- if linklists.footer != blank and linklists.footer.links.size > 0 -%}
-                            {%- for link in linklists.footer.links -%}
-                              <li><a href="{{ link.url }}" class="footer-menu-link">{{ link.title }}</a></li>
-                            {%- endfor -%}
-                          {%- else -%}
-                            <li><a href="{{ routes.all_products_collection_url }}" class="footer-menu-link">Shop all</a></li>
-                            <li><a href="{{ routes.all_products_collection_url }}" class="footer-menu-link">New arrivals</a></li>
-                            <li><a href="{{ routes.all_products_collection_url }}" class="footer-menu-link">Best sellers</a></li>
-                            <li><a href="{{ routes.all_products_collection_url }}" class="footer-menu-link">Gift sets</a></li>
-                          {%- endif -%}
-                        {%- elsif def_title == 'MORE' -%}
-                          {%- if linklists.main-menu != blank and linklists.main-menu.links.size > 0 -%}
-                            {%- for link in linklists.main-menu.links -%}
-                              <li><a href="{{ link.url }}" class="footer-menu-link">{{ link.title }}</a></li>
-                            {%- endfor -%}
-                          {%- else -%}
-                            <li><a href="{{ routes.root_url }}pages/about-us" class="footer-menu-link">Our story</a></li>
-                            <li><a href="{{ routes.root_url }}pages/contact" class="footer-menu-link">Contact</a></li>
-                            <li><a href="{{ routes.root_url }}pages/faqs" class="footer-menu-link">FAQs</a></li>
-                          {%- endif -%}
-                        {%- elsif def_title == 'SUPPORT' -%}
-                          <li><a href="{{ routes.root_url }}policies/shipping-policy" class="footer-menu-link">Shipping & returns</a></li>
-                          <li><a href="{{ routes.root_url }}pages/contact" class="footer-menu-link">Order help</a></li>
-                          <li><a href="{{ routes.root_url }}pages/contact" class="footer-menu-link">Say hello</a></li>
-                        {%- endif -%}
-                      </ul>
-                    </div>
-                  </details>
-                {%- endcapture -%}
-                {% render 'accordion-custom-component',
-                  children: accordion_children,
-                  open_by_default_on_desktop: true,
-                  open_by_default_on_mobile: open_mobile,
-                  disable_on_desktop: true,
-                  class: 'footer-menu-accordion'
-                %}
-              </div>
-            {%- endfor -%}
+          {%- elsif linklists.footer != blank and linklists.footer.links.size > 0 -%}
+            <div class="footer-menu-col">
+              {%- capture accordion_children -%}
+                <details
+                  class="footer-menu-details"
+                  {% if open_mobile %}
+                    open
+                  {% endif %}
+                >
+                  <summary class="footer-menu-summary">
+                    <span class="footer-col-title">{{ linklists.footer.title | upcase }}</span>
+                    <span class="svg-wrapper icon-caret icon-animated" aria-hidden="true">
+                      {{- 'icon-caret.svg' | inline_asset_content -}}
+                    </span>
+                  </summary>
+                  <div class="details-content footer-menu-content">
+                    <ul class="footer-menu-list" role="list">
+                      {%- for link in linklists.footer.links -%}
+                        <li>
+                          <a href="{{ link.url }}" class="footer-menu-link">
+                            {{ link.title }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </details>
+              {%- endcapture -%}
+              {% render 'accordion-custom-component',
+                children: accordion_children,
+                open_by_default_on_desktop: true,
+                open_by_default_on_mobile: open_mobile,
+                disable_on_desktop: true,
+                class: 'footer-menu-accordion'
+              %}
+            </div>
           {%- endif -%}
         </div>
       </div>
@@ -780,25 +746,15 @@
     <!-- Bottom Bar -->
     <div class="site-footer-bottom">
       <span>{{ section.settings.bottom_left_text | default: '© 2026 Mochi Mart. Made with a little extra love.' }}</span>
-      {%- if section.settings.show_payment_icons -%}
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types != empty -%}
         <div class="footer-payment-icons">
-          {%- unless shop.enabled_payment_types == empty -%}
-            <ul class="footer-payment-list" role="list">
-              {%- for type in shop.enabled_payment_types -%}
-                <li class="footer-payment-item">
-                  {{ type | payment_type_svg_tag: class: 'payment-icon' }}
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- else -%}
-            <ul class="footer-payment-list" role="list">
-              <li class="footer-payment-item">{{ 'visa' | payment_type_svg_tag: class: 'payment-icon' }}</li>
-              <li class="footer-payment-item">{{ 'master' | payment_type_svg_tag: class: 'payment-icon' }}</li>
-              <li class="footer-payment-item">{{ 'american_express' | payment_type_svg_tag: class: 'payment-icon' }}</li>
-              <li class="footer-payment-item">{{ 'apple_pay' | payment_type_svg_tag: class: 'payment-icon' }}</li>
-              <li class="footer-payment-item">{{ 'google_pay' | payment_type_svg_tag: class: 'payment-icon' }}</li>
-            </ul>
-          {%- endunless -%}
+          <ul class="footer-payment-list" role="list">
+            {%- for type in shop.enabled_payment_types -%}
+              <li class="footer-payment-item">
+                {{ type | payment_type_svg_tag: class: 'payment-icon' }}
+              </li>
+            {%- endfor -%}
+          </ul>
         </div>
       {%- endif -%}
     </div>

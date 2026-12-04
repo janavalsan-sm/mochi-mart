@@ -1,0 +1,850 @@
+/* ==========================================================================
+   Mochi Mart — Custom Responsive Drawer Menu & Header Menu Icon
+   Matches the Lovable cute boutique aesthetic (warm cream, soft blush,
+   Fredoka headings, rounded pill buttons, cherry-red accents).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Header Hamburger Menu Trigger Icon
+   Aligns dimensions, stroke, and pill button styles with search & cart icons.
+   -------------------------------------------------------------------------- */
+
+/* On desktop (>= 750px), when desktop navigation menu is present, HIDE the drawer trigger and container */
+@media screen and (min-width: 750px) {
+  #header-component[data-menu-style='menu'] .header__drawer,
+  #header-component[data-menu-style='menu'] .header-drawer,
+  #header-component[data-menu-style='menu'] .header__icon--menu,
+  #header-component[data-menu-style='menu'] .menu-drawer-container,
+  #header-component:has(.header-menu) .header__drawer,
+  #header-component:has(.header-menu) .header-drawer,
+  #header-component:has(.header-menu) .header__icon--menu,
+  #header-component:has(.header-menu) .menu-drawer-container,
+  .header:has(.header-menu) .header__drawer,
+  .header:has(.header-menu) .header-drawer,
+  .header:has(.header-menu) .header__icon--menu,
+  .header:has(.header-menu) .menu-drawer-container {
+    display: none !important;
+  }
+}
+
+.header__icon--menu,
+.menu-drawer-container .header__icon--summary {
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--color-foreground, #2c221e) !important;
+  border: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease !important;
+  outline: none !important;
+  list-style: none !important;
+  box-sizing: border-box !important;
+}
+
+@media screen and (max-width: 749px) {
+  .header__icon--menu,
+  .menu-drawer-container .header__icon--summary {
+    display: inline-flex !important;
+  }
+}
+
+#header-component[data-menu-style='drawer'] .header__icon--menu,
+#header-component[data-menu-style='drawer'] .menu-drawer-container .header__icon--summary {
+  display: inline-flex !important;
+}
+
+.header__icon--menu::-webkit-details-marker,
+.menu-drawer-container .header__icon--summary::-webkit-details-marker {
+  display: none !important;
+}
+
+.header__icon--menu:hover,
+.menu-drawer-container .header__icon--summary:hover {
+  background: var(--blush, #ffe8ec) !important;
+  color: var(--color-foreground, #2c221e) !important;
+}
+
+.header__icon--menu:active,
+.menu-drawer-container .header__icon--summary:active {
+  transform: scale(0.94) !important;
+}
+
+/* Force correct SVG sizing on the menu trigger button */
+summary.header__icon--summary .svg-wrapper,
+.header__icon--summary .header-drawer-icon {
+  width: 22px !important;
+  height: 22px !important;
+  margin: auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+/* CLOSED STATE: Show ONLY open (hamburger), hide close icon */
+.header__icon--summary .header-drawer-icon--open,
+details:not([open]) .header__icon--summary .header-drawer-icon--open,
+details:not(.menu-open) .header__icon--summary .header-drawer-icon--open {
+  display: flex !important;
+}
+
+.header__icon--summary .header-drawer-icon--close,
+details:not([open]) .header__icon--summary .header-drawer-icon--close,
+details:not(.menu-open) .header__icon--summary .header-drawer-icon--close {
+  display: none !important;
+}
+
+/* OPEN STATE: Hide hamburger, show close icon ONLY */
+details[open] .header__icon--summary .header-drawer-icon--open,
+details.menu-open .header__icon--summary .header-drawer-icon--open {
+  display: none !important;
+}
+
+details[open] .header__icon--summary .header-drawer-icon--close,
+details.menu-open .header__icon--summary .header-drawer-icon--close {
+  display: flex !important;
+}
+
+@media screen and (min-width: 750px) {
+  details.menu-open .header__icon--summary .header-drawer-icon--close,
+  details[open] .header__icon--summary .header-drawer-icon--close {
+    display: none !important;
+  }
+}
+
+.header__icon--summary svg,
+.header__icon--summary .header-drawer-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+  stroke: currentColor !important;
+  stroke-width: 2px !important;
+  fill: none !important;
+  display: block !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Drawer Container & Backdrop
+   -------------------------------------------------------------------------- */
+#Details-menu-drawer-container .menu-drawer {
+  background-color: #fffdfa !important;
+  width: min(390px, 88vw) !important;
+  max-width: 88vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  box-shadow: 8px 0 40px rgba(45, 25, 15, 0.14) !important;
+  border-inline-end: 1.5px solid #f0ece4 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  border-radius: 0 24px 24px 0 !important;
+  box-sizing: border-box !important;
+  z-index: var(--layer-menu-drawer, 99) !important;
+}
+
+@media screen and (max-width: 480px) {
+  #Details-menu-drawer-container .menu-drawer {
+    width: 90vw !important;
+    max-width: 90vw !important;
+    border-radius: 0 20px 20px 0 !important;
+  }
+}
+
+/* Backdrop */
+#Details-menu-drawer-container .menu-drawer__backdrop {
+  background: rgba(30, 20, 15, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  z-index: calc(var(--layer-menu-drawer, 99) - 1) !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Drawer Header (Brand + Close Button)
+   -------------------------------------------------------------------------- */
+.menu-drawer__header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 18px 20px 14px 24px !important;
+  border-bottom: 1.5px solid #f5ede4 !important;
+  background: #fffdfa !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.menu-drawer__brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  text-decoration: none !important;
+  line-height: 0 !important;
+}
+
+.menu-drawer__logo {
+  max-height: 38px !important;
+  width: auto !important;
+  max-width: 160px !important;
+  object-fit: contain !important;
+  display: block !important;
+}
+
+.menu-drawer__brand-title {
+  font-family: var(--font-heading--family, 'Fredoka', sans-serif) !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: #201b18 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+}
+
+/* Circular Close Button */
+.menu-drawer .menu-drawer__close-button,
+.menu-drawer__close-button.close-button {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  border-radius: 50% !important;
+  background-color: #faf4ec !important;
+  border: 1px solid #ebd8c8 !important;
+  color: #d32f2f !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+.menu-drawer .menu-drawer__close-button:hover,
+.menu-drawer__close-button.close-button:hover {
+  background-color: #ffd9d6 !important;
+  border-color: #fca5a5 !important;
+  color: #b71c1c !important;
+  transform: rotate(90deg) scale(1.05) !important;
+}
+
+.menu-drawer .menu-drawer__close-button svg,
+.menu-drawer .menu-drawer__close-button .header-drawer-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke: currentColor !important;
+  stroke-width: 2px !important;
+  fill: none !important;
+  display: block !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. Navigation Area & Menu Items
+   -------------------------------------------------------------------------- */
+.menu-drawer__navigation {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  padding: 16px 14px !important;
+  -webkit-overflow-scrolling: touch !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.menu-drawer__menu {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.menu-drawer__list-item {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  min-height: auto !important;
+}
+
+/* Main Navigation Item Links */
+.menu-drawer__menu-item--mainlist,
+.menu-drawer__menu-item {
+  font-family: var(--font-heading--family, 'Fredoka', sans-serif) !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: #201b18 !important;
+  padding: 11px 16px !important;
+  border-radius: 14px !important;
+  text-decoration: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  cursor: pointer !important;
+  min-height: auto !important;
+  border: 1px solid transparent !important;
+  box-sizing: border-box !important;
+}
+
+.menu-drawer__menu-item--mainlist:hover,
+.menu-drawer__menu-item:hover {
+  background-color: #faf4ec !important;
+  border-color: #f2e7db !important;
+  color: #d32f2f !important;
+  transform: translateX(4px) !important;
+}
+
+.menu-drawer__menu-item--active,
+.menu-drawer__menu-item[aria-current="page"] {
+  background-color: #faf4ec !important;
+  border-color: #ebd8c8 !important;
+  color: #d32f2f !important;
+}
+
+/* Caret / Accordion Chevron Icon */
+.menu-drawer__menu-item .icon-caret,
+.menu-drawer__menu-item .icon-plus,
+.menu-drawer__menu-item > .svg-wrapper {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  border-radius: 50% !important;
+  background-color: #f7f0e6 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  transition: all 0.2s ease !important;
+  color: #857e77 !important;
+}
+
+.menu-drawer__menu-item:hover .icon-caret,
+.menu-drawer__menu-item:hover .icon-plus,
+.menu-drawer__menu-item:hover > .svg-wrapper {
+  background-color: #ffd9d6 !important;
+  color: #d32f2f !important;
+}
+
+.menu-drawer__menu-item .icon-caret svg,
+.menu-drawer__menu-item .icon-plus svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: currentColor !important;
+  stroke-width: 2px !important;
+  fill: none !important;
+}
+
+/* Accordion open state chevron animation */
+details[open] > summary.menu-drawer__menu-item .icon-plus {
+  background-color: #ffd9d6 !important;
+  color: #d32f2f !important;
+}
+
+/* Submenu / Accordion Content */
+.menu-drawer__menu--childlist {
+  padding: 6px 0 6px 14px !important;
+  margin: 4px 0 6px 12px !important;
+  border-left: 2px solid #ebd8c8 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+.menu-drawer__menu-item--child {
+  font-family: var(--font-body--family, 'DM Sans', sans-serif) !important;
+  font-size: 0.92rem !important;
+  font-weight: 500 !important;
+  color: #554f49 !important;
+  padding: 8px 14px !important;
+  border-radius: 10px !important;
+  text-decoration: none !important;
+  transition: all 0.18s ease !important;
+}
+
+.menu-drawer__menu-item--child:hover {
+  background-color: #faf4ec !important;
+  color: #d32f2f !important;
+  transform: translateX(4px) !important;
+}
+
+.menu-drawer__menu-item--child.menu-drawer__menu-item--active {
+  background-color: #faf4ec !important;
+  color: #d32f2f !important;
+  font-weight: 600 !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. 3-Level Submenu Panel Slide
+   -------------------------------------------------------------------------- */
+.menu-drawer__submenu {
+  background-color: #fffdfa !important;
+  padding: 0 !important;
+  border-radius: 0 24px 24px 0 !important;
+}
+
+.menu-drawer__inner-submenu {
+  padding: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.menu-drawer__nav-buttons--with-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 16px 20px 14px 20px !important;
+  border-bottom: 1.5px solid #f5ede4 !important;
+  background: #fffdfa !important;
+  gap: 10px !important;
+}
+
+.menu-drawer__back-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 38px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  background-color: #faf4ec !important;
+  border: 1px solid #ebd8c8 !important;
+  color: #201b18 !important;
+  font-family: var(--font-heading--family, 'Fredoka', sans-serif) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.menu-drawer__back-button:hover {
+  background-color: #ffd9d6 !important;
+  color: #d32f2f !important;
+  border-color: #fca5a5 !important;
+}
+
+.menu-drawer__back-button .icon-caret,
+.menu-drawer__back-button svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: currentColor !important;
+  stroke-width: 2px !important;
+  fill: none !important;
+}
+
+.menu-drawer__title {
+  font-family: var(--font-heading--family, 'Fredoka', sans-serif) !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #201b18 !important;
+  text-align: center !important;
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  padding: 0 6px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Drawer Bottom Utilities (Account + Socials + Localization)
+   -------------------------------------------------------------------------- */
+.menu-drawer__utility-links {
+  margin: auto 0 0 0 !important;
+  padding: 18px 20px calc(18px + env(safe-area-inset-bottom, 0px)) 20px !important;
+  border-top: 1.5px solid #f5ede4 !important;
+  background: #fffdfa !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Account Link */
+.menu-drawer__account-wrapper {
+  width: 100% !important;
+}
+
+.menu-drawer__account-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 12px 18px !important;
+  border-radius: 999px !important;
+  background-color: #faf4ec !important;
+  border: 1px solid #ebd8c8 !important;
+  color: #201b18 !important;
+  font-family: var(--font-heading--family, 'Fredoka', sans-serif) !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.menu-drawer__account-link:hover {
+  background-color: #ffd9d6 !important;
+  border-color: #fca5a5 !important;
+  color: #d32f2f !important;
+  transform: translateY(-1px) !important;
+}
+
+.menu-drawer__account-icon {
+  width: 20px !important;
+  height: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.menu-drawer__account-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  stroke: currentColor !important;
+  stroke-width: 2px !important;
+  fill: none !important;
+  display: block !important;
+}
+
+/* Social Icons in Drawer */
+.menu-drawer__socials {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding-top: 2px !important;
+}
+
+.menu-drawer__social-btn {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background-color: #faf4ec !important;
+  border: 1px solid #ebd8c8 !important;
+  color: #201b18 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  flex-shrink: 0 !important;
+}
+
+.menu-drawer__social-btn:hover {
+  transform: translateY(-2px) scale(1.08) !important;
+  background-color: #d32f2f !important;
+  border-color: #d32f2f !important;
+  color: #ffffff !important;
+}
+
+.menu-drawer__social-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: currentColor !important;
+  display: block !important;
+}
+
+/* Localization button in drawer */
+.menu-drawer__localization {
+  margin-top: 4px !important;
+}
+
+.drawer-localization__button {
+  padding: 8px 14px !important;
+  border-radius: 999px !important;
+  background-color: #faf4ec !important;
+  border: 1px solid #ebd8c8 !important;
+  color: #201b18 !important;
+  font-family: var(--font-body--family, 'DM Sans', sans-serif) !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.drawer-localization__button:hover {
+  background-color: #ffd9d6 !important;
+  border-color: #fca5a5 !important;
+  color: #d32f2f !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Icon Rotations & Header Alignment
+   -------------------------------------------------------------------------- */
+@media screen and (max-width: 749px) {
+  .header__drawer,
+  .header-drawer {
+    display: flex !important;
+    align-items: center !important;
+  }
+}
+
+#header-component[data-menu-style='drawer'] .header__drawer,
+#header-component[data-menu-style='drawer'] .header-drawer {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.icon-caret--forward svg {
+  transform: rotate(-90deg) !important;
+}
+
+.icon-caret--backward svg {
+  transform: rotate(90deg) !important;
+}
+
+[dir='rtl'] .icon-caret--forward svg {
+  transform: rotate(90deg) !important;
+}
+
+[dir='rtl'] .icon-caret--backward svg {
+  transform: rotate(-90deg) !important;
+}
+
+details[open] > summary .icon-plus svg {
+  transform: rotate(45deg) !important;
+  transition: transform 0.2s ease !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Desktop Dropdown & Mega Menu Styling (Clean, Contained & Minimal)
+   Contained floating card with solid background (no full-width 100vw strip,
+   no transparent bleed-through over banner).
+   -------------------------------------------------------------------------- */
+
+/* Header Underlay when Dropdown is open - transparent (removes 100vw full-screen bar) */
+.header__underlay-open {
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+}
+
+.header__underlay-open::after {
+  display: none !important;
+}
+
+/* Submenu container - clipped strictly below header row so other nav links remain fully hoverable */
+.header-menu .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu {
+  clip-path: inset(var(--submenu-clip-top, 60px) 0 0 0) !important;
+  background: transparent !important;
+}
+
+/* Header nav links always accept pointer events */
+.header-menu .menu-list__link,
+.header-menu .menu-list__disclosure {
+  pointer-events: auto !important;
+}
+
+.header-menu .menu-list__submenu-inner {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.header-menu .mega-menu {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Floating Contained Card Container with Solid Theme Background */
+.header-menu .mega-menu__grid {
+  display: block !important;
+  background: #fffdfa !important;
+  border: 1.5px solid #ebd8c8 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 16px 40px rgba(45, 25, 15, 0.12) !important;
+  padding: 28px 36px !important;
+  margin: 10px auto 24px auto !important;
+  width: max-content !important;
+  max-width: min(1200px, calc(100vw - 48px)) !important;
+  box-sizing: border-box !important;
+}
+
+.header-menu .mega-menu__list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 24px 44px !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  list-style: none !important;
+}
+
+/* Fallback: if submenu does not use mega-menu__grid, style submenu-inner */
+.header-menu .menu-list__submenu-inner:not(:has(.mega-menu__grid)) {
+  background: #fffdfa !important;
+  border: 1.5px solid #ebd8c8 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 16px 40px rgba(45, 25, 15, 0.12) !important;
+  padding: 24px 32px !important;
+  margin: 10px auto !important;
+  width: max-content !important;
+  max-width: min(1200px, calc(100vw - 48px)) !important;
+  box-sizing: border-box !important;
+}
+
+/* Category Columns - Clean & Open */
+.mega-menu__column {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 130px !important;
+  flex: 0 0 auto !important;
+}
+
+.mega-menu__column > div {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.mega-menu__column:hover > div {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Parent Category Heading - Clean Bold Text */
+.mega-menu__link--parent,
+.mega-menu__column > div > .mega-menu__link {
+  font-family: var(--font-heading--family, 'Fredoka', sans-serif) !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  color: #201b18 !important;
+  letter-spacing: -0.01em !important;
+  display: inline-block !important;
+  padding: 0 0 10px 0 !important;
+  margin: 0 0 8px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  width: fit-content !important;
+  text-decoration: none !important;
+  border-bottom: 2px solid transparent !important;
+  transition: color 0.18s ease !important;
+}
+
+.mega-menu__link--parent:hover,
+.mega-menu__column > div > .mega-menu__link:hover {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #d32f2f !important;
+  transform: none !important;
+}
+
+/* Child Links List - Clean Vertical Flow */
+.mega-menu__column ul {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+}
+
+.mega-menu__column li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mega-menu__column li .mega-menu__link {
+  font-family: var(--font-body--family, 'DM Sans', sans-serif) !important;
+  font-size: 0.92rem !important;
+  font-weight: 400 !important;
+  color: #686058 !important;
+  padding: 3px 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+  line-height: 1.4 !important;
+  transition: color 0.18s ease !important;
+}
+
+.mega-menu__column li .mega-menu__link:hover {
+  background: transparent !important;
+  color: #d32f2f !important;
+  font-weight: 500 !important;
+  transform: none !important;
+}
+
+/* Drawer only - if menu-list links appear inside drawer */
+.menu-drawer .menu-list__link:hover,
+.menu-drawer .menu-list__list-item:hover .menu-list__link {
+  background: #faf4ec !important;
+  color: #d32f2f !important;
+}
+
+.menu-drawer .menu-list__link.menu-list__link--active,
+.menu-drawer .menu-list__link[aria-current="page"] {
+  background: #faf4ec !important;
+  color: #d32f2f !important;
+}
+
+/* Desktop Header Navigation Links (Transparent background, no pill) */
+.header-menu .menu-list__link {
+  font-family: var(--font-heading--family, 'Fredoka', sans-serif) !important;
+  font-size: 0.98rem !important;
+  font-weight: 600 !important;
+  color: #201b18 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 8px 12px !important;
+  transition: color 0.18s ease !important;
+  text-decoration: none !important;
+}
+
+.header-menu .menu-list__link:hover,
+.header-menu .menu-list__list-item:hover .menu-list__link {
+  background: transparent !important;
+  color: #d32f2f !important;
+}
+
+.header-menu .menu-list__link.menu-list__link--active,
+.header-menu .menu-list__link[aria-current="page"] {
+  background: transparent !important;
+  color: #d32f2f !important;
+}
+
+.menu-list__disclosure-icon {
+  width: 9px !important;
+  transition: transform 0.2s ease !important;
+}
+
+.menu-list__list-item:hover .menu-list__disclosure-icon,
+.menu-list__disclosure[aria-expanded='true'] .menu-list__disclosure-icon {
+  transform: rotate(180deg) !important;
+  color: #d32f2f !important;
+}
+

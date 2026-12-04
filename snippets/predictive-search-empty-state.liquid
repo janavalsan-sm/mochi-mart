@@ -18,9 +18,41 @@
 >
   {% if load_empty_state %}
     <div class="predictive-search-results__inner">
+      {% comment %} Popular Searches / Quick Suggestion Tags matching Mochi Mart aesthetic {% endcomment %}
+      <div class="predictive-search-tags-section">
+        <h4 class="predictive-search-tags-title">
+          <span class="search-tag-sparkle">✦</span> POPULAR SEARCHES
+        </h4>
+        <div class="predictive-search-tags-list">
+          {% assign popular_tags = 'Plushies,Cute Pens,Gift Sets,Blind Boxes,Stickers,Stationery' | split: ',' %}
+          {% for tag in popular_tags %}
+            <button
+              type="button"
+              class="predictive-search-tag-pill"
+              data-search-term="{{ tag }}"
+              onclick="(function(btn){
+                var modal = btn.closest('.search-modal') || document.getElementById('search-modal');
+                if (!modal) return;
+                var input = modal.querySelector('.search-input');
+                if (input) {
+                  input.value = btn.getAttribute('data-search-term');
+                  input.dispatchEvent(new Event('input', { bubbles: true }));
+                  input.focus();
+                }
+              })(this)"
+            >
+              {{ tag }}
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+
       {% liquid
-        assign collection = settings.empty_state_collection | default: collections.all
-        assign default_title = 'content.search_results_resource_products' | t
+        assign collection = settings.empty_state_collection
+        if collection == blank or collection.products.size == 0
+          assign collection = collections['all']
+        endif
+        assign default_title = 'TRENDING PICKS'
         assign title = settings.empty_state_collection.title | default: default_title
       %}
       {% paginate collection.products by 4 %}
