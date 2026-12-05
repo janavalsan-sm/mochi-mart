@@ -144,6 +144,13 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
+    scroll-margin-top: calc(var(--header-group-height, 110px) + 24px);
+  }
+
+  .contact-form__fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
   .contact-form__row {
@@ -237,6 +244,24 @@
     transform: translateY(0);
   }
 
+  .contact-form__button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+  }
+
+  .contact-form__field-error {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #D32F2F;
+  }
+
+  .contact-form__input[aria-invalid='true'] {
+    border-color: #D32F2F;
+    background-color: #FFFFFF;
+  }
+
   @media screen and (max-width: 600px) {
     .contact-form__button {
       width: 100%;
@@ -252,9 +277,22 @@
     font-weight: 500;
     line-height: 1.5;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
+    scroll-margin-top: calc(var(--header-group-height, 110px) + 24px);
+  }
+
+  .contact-alert svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .contact-alert__errors .errors,
+  .contact-alert__errors ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .contact-alert--success {
@@ -489,26 +527,35 @@
         <p class="contact-card__description">{{ section.settings.form_description }}</p>
       {% endif %}
 
-      {%- form 'contact', id: 'ContactForm' -%}
+      {%- form 'contact', id: 'ContactForm', class: 'contact-form' -%}
         {%- if form.posted_successfully? -%}
-          <div class="contact-alert contact-alert--success" tabindex="-1" autofocus>
+          <div
+            class="contact-alert contact-alert--success"
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+            autofocus
+          >
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
             </svg>
             <span>Thanks! We'll get back to you soon ✿</span>
           </div>
-        {%- endif -%}
-
-        {%- if form.errors -%}
-          <div class="contact-alert contact-alert--error" tabindex="-1" autofocus>
+        {%- elsif form.errors -%}
+          <div
+            class="contact-alert contact-alert--error"
+            role="alert"
+            tabindex="-1"
+            autofocus
+          >
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor">
               <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
             </svg>
-            <div>{{ form.errors | default_errors }}</div>
+            <div class="contact-alert__errors">{{ form.errors | default_errors }}</div>
           </div>
         {%- endif -%}
 
-        <div class="contact-form">
+        <div class="contact-form__fields">
           <div class="contact-form__row">
             <div class="contact-form__field">
               <label class="contact-form__label" for="ContactForm-name">
@@ -519,9 +566,10 @@
                 type="text"
                 id="ContactForm-name"
                 name="contact[name]"
-                value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
                 placeholder="Your name"
                 required
+                aria-required="true"
                 autocomplete="name"
               >
             </div>
@@ -535,11 +583,24 @@
                 type="email"
                 id="ContactForm-email"
                 name="contact[email]"
-                value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
                 placeholder="hello@example.com"
+                spellcheck="false"
+                autocapitalize="off"
+                autocorrect="off"
                 required
+                aria-required="true"
+                {% if form.errors contains 'email' %}
+                  aria-invalid="true"
+                  aria-describedby="ContactForm-email-error"
+                {% endif %}
                 autocomplete="email"
               >
+              {%- if form.errors contains 'email' -%}
+                <span id="ContactForm-email-error" class="contact-form__field-error">
+                  {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+                </span>
+              {%- endif -%}
             </div>
           </div>
 
@@ -553,7 +614,7 @@
                 type="tel"
                 id="ContactForm-phone"
                 name="contact[phone]"
-                value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+                value="{% if form.phone %}{{ form.phone | escape }}{% elsif customer %}{{ customer.phone | escape }}{% endif %}"
                 placeholder="+91 (optional)"
                 autocomplete="tel"
               >
@@ -568,6 +629,7 @@
                 type="text"
                 id="ContactForm-order"
                 name="contact[order_number]"
+                value="{% if form.order_number %}{{ form.order_number | escape }}{% endif %}"
                 placeholder="#MM-1001 (optional)"
               >
             </div>
@@ -583,7 +645,8 @@
               name="contact[body]"
               placeholder="How can we help you today? Leave us a sweet note..."
               required
-            >{{ form.body }}</textarea>
+              aria-required="true"
+            >{{- form.body -}}</textarea>
           </div>
 
           <button class="contact-form__button" type="submit">
@@ -674,20 +737,56 @@
 
 <script>
   (function () {
-    const list = document.querySelector('.contact-faq__list');
-    if (!list) return;
-    const items = list.querySelectorAll('.contact-faq-item');
-    items.forEach((item) => {
-      item.addEventListener('toggle', () => {
-        if (item.open) {
-          items.forEach((other) => {
-            if (other !== item && other.open) {
-              other.open = false;
-            }
-          });
-        }
+    const section = document.querySelector('.contact-page-section-{{ section.id }}');
+    if (!section) return;
+
+    const list = section.querySelector('.contact-faq__list');
+    if (list) {
+      const items = list.querySelectorAll('.contact-faq-item');
+      items.forEach((item) => {
+        item.addEventListener('toggle', () => {
+          if (item.open) {
+            items.forEach((other) => {
+              if (other !== item && other.open) {
+                other.open = false;
+              }
+            });
+          }
+        });
       });
+    }
+
+    const form = section.querySelector('#ContactForm');
+    if (!form) return;
+
+    const submitBtn = form.querySelector('.contact-form__button');
+    let isSubmitting = false;
+    form.addEventListener('submit', (event) => {
+      if (isSubmitting) {
+        event.preventDefault();
+        return;
+      }
+      isSubmitting = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
+      }
     });
+
+    window.addEventListener('pageshow', () => {
+      isSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-busy');
+      }
+    });
+
+    const alertEl = form.querySelector('.contact-alert');
+    if (alertEl) {
+      requestAnimationFrame(() => {
+        alertEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
   })();
 </script>
 

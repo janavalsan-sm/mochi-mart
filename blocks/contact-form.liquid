@@ -20,35 +20,24 @@
 >
   {% assign form_id = block.id | default: section.id | prepend: 'ContactForm-' %}
   {%- form 'contact', id: form_id, class: 'contact-form__form' -%}
-    <input
-      name="contact[id]"
-      type="hidden"
-      value="{{ form_id }}"
-    >
-
-    {% liquid
-      assign form_matches = false
-      if form.id == form_id or form.id == blank
-        assign form_matches = true
-      endif
-    %}
-
-    {%- if form.errors and form_matches -%}
+    {%- if form.errors -%}
       <div
+        id="ContactForm-error-{{ block.id | default: section.id }}"
         class="contact-form__error"
+        role="alert"
         tabindex="-1"
         autofocus
       >
         {{- 'icon-error.svg' | inline_asset_content -}}
-
-        {{- form.errors.translated_fields.email | capitalize }}
-        {{ form.errors.messages.email -}}
+        <div>{{ form.errors | default_errors }}</div>
       </div>
     {%- endif -%}
 
-    {%- if form.posted_successfully? and form_matches -%}
+    {%- if form.posted_successfully? -%}
       <div
         class="contact-form__success"
+        role="status"
+        aria-live="polite"
         tabindex="-1"
         autofocus
       >
@@ -70,7 +59,7 @@
         class="contact-form__input"
         autocomplete="name"
         name="contact[name]"
-        value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+        value="{% if form.name %}{{ form.name | escape }}{% elsif customer %}{{ customer.name | escape }}{% endif %}"
         placeholder="{{ 'blocks.contact_form.name' | t }}"
       >
 
@@ -89,11 +78,13 @@
         name="contact[email]"
         spellcheck="false"
         autocapitalize="off"
-        value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+        autocorrect="off"
+        value="{% if form.email %}{{ form.email | escape }}{% elsif customer %}{{ customer.email | escape }}{% endif %}"
+        required
         aria-required="true"
-        {% if form.errors contains 'email' and form_matches %}
+        {% if form.errors contains 'email' %}
           aria-invalid="true"
-          aria-describedby="ContactForm-email-error"
+          aria-describedby="ContactForm-error-{{ block.id | default: section.id }}"
         {% endif %}
         placeholder="{{ 'blocks.contact_form.email' | t }}"
       >
@@ -111,8 +102,7 @@
       class="contact-form__input"
       autocomplete="tel"
       name="contact[phone]"
-      pattern="[0-9\-]*"
-      value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+      value="{% if form.phone %}{{ form.phone | escape }}{% elsif customer %}{{ customer.phone | escape }}{% endif %}"
       placeholder="{{ 'blocks.contact_form.phone' | t }}"
     >
 
@@ -127,10 +117,10 @@
       id="ContactForm-body"
       class="contact-form__input contact-form__input--textarea"
       name="contact[body]"
+      required
+      aria-required="true"
       placeholder="{{ 'blocks.contact_form.comment' | t }}"
-    >
-      {{- form.body -}}
-    </textarea>
+    >{{- form.body -}}</textarea>
 
     {{ submit_button }}
   {%- endform -%}

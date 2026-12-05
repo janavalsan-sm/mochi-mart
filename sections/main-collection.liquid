@@ -27,6 +27,11 @@
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
+
+  assign is_empty_collection = false
+  if collection != blank and collection.all_products_count == 0
+    assign is_empty_collection = true
+  endif
 %}
 
 {% render 'collection-wrapper-styles' %}
@@ -46,12 +51,14 @@
     <div
       class="collection-wrapper grid gap-style{% if section.settings.product_grid_width == 'full-width' %} collection-wrapper--grid-full-width{% endif %}"
     >
-      {% content_for 'block',
-        type: 'filters',
-        id: 'filters',
-        results: collection,
-        results_size: collection.products_count
-      %}
+      {% unless is_empty_collection %}
+        {% content_for 'block',
+          type: 'filters',
+          id: 'filters',
+          results: collection,
+          results_size: collection.products_count
+        %}
+      {% endunless %}
 
       {% assign products_per_page = 24 %}
 
@@ -84,7 +91,8 @@
           children: children,
           products: collection.products,
           paginate: paginate,
-          enable_infinite_scroll: section.settings.enable_infinite_scroll
+          enable_infinite_scroll: section.settings.enable_infinite_scroll,
+          is_empty_collection: is_empty_collection
         %}
       {% endpaginate %}
     </div>
@@ -267,6 +275,40 @@
       "step": 1,
       "unit": "px",
       "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Empty collection (Coming soon)"
+    },
+    {
+      "type": "text",
+      "id": "empty_badge",
+      "label": "Badge text",
+      "default": "Fresh Drop"
+    },
+    {
+      "type": "text",
+      "id": "empty_heading",
+      "label": "Heading",
+      "default": "Coming Soon"
+    },
+    {
+      "type": "textarea",
+      "id": "empty_description",
+      "label": "Description",
+      "default": "We're unpacking cute new finds for this collection. Check back soon or explore our other favorites in the meantime!"
+    },
+    {
+      "type": "text",
+      "id": "empty_button_label",
+      "label": "Button label",
+      "default": "Explore All Products"
+    },
+    {
+      "type": "url",
+      "id": "empty_button_link",
+      "label": "Button link",
+      "info": "Defaults to all products when left blank"
     }
   ],
   "presets": []
