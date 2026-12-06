@@ -15,8 +15,8 @@
         "slide_U7t3xb": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/WhatsApp_Image_2026-11-29_at_9.57.31_PM_1.jpg",
-            "mobile_image": "shopify://shop_images/Mochi_Mart_Diary_Gift_Box_1.png",
+            "image": "shopify://shop_images/Banner2.png",
+            "mobile_image": "shopify://shop_images/Your_Desk_s_New_Besties.png",
             "heading": "",
             "heading_size": "h2",
             "subheading": "",
@@ -31,12 +31,30 @@
             "text_alignment_mobile": "center"
           }
         },
-        "slide_YFQwR6": {
+        "slide_TyJrri": {
           "type": "slide",
-          "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Cute_Novelty_Containers_Collection_1.png",
-            "mobile_image": "shopify://shop_images/Cute_Novelty_Containers_Collection.png",
+            "image": "shopify://shop_images/Banner3.png",
+            "mobile_image": "shopify://shop_images/Pick_Your_Mood_Pick_Your_Cup.png",
+            "heading": "",
+            "heading_size": "h2",
+            "subheading": "",
+            "button_label": "",
+            "link": "",
+            "button_style_secondary": false,
+            "box_align": "middle-center",
+            "show_text_box": false,
+            "text_alignment": "center",
+            "image_overlay_opacity": 0,
+            "color_scheme": "",
+            "text_alignment_mobile": "center"
+          }
+        },
+        "slide_HicFqT": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Banner1.png",
+            "mobile_image": "shopify://shop_images/Mochi_Mart_Diary_Gift_Box.png",
             "heading": "",
             "heading_size": "h2",
             "subheading": "",
@@ -54,7 +72,8 @@
       },
       "block_order": [
         "slide_U7t3xb",
-        "slide_YFQwR6"
+        "slide_TyJrri",
+        "slide_HicFqT"
       ],
       "name": "slide show",
       "settings": {
@@ -80,7 +99,7 @@
         "dot_active_color": "#d32f2f",
         "dot_inactive_color": "#8c8c8c",
         "autoplay_enabled": true,
-        "autoplay_delay": 3500,
+        "autoplay_delay": 4000,
         "loop_enabled": true,
         "slides_per_view_desktop": 1,
         "slides_per_view_laptop": 1,
@@ -166,7 +185,7 @@
         "tile_10": {
           "type": "collection",
           "settings": {
-            "collection": "desk-decor",
+            "collection": "glue-sticks",
             "title": "",
             "card_bg": "#fdf4e9"
           }
@@ -214,7 +233,7 @@
         "tile_6": {
           "type": "collection",
           "settings": {
-            "collection": "water-bottles-cups",
+            "collection": "tumblers-mugs",
             "title": "",
             "card_bg": "#dfd7f5"
           }
@@ -230,7 +249,7 @@
         "tile_8": {
           "type": "collection",
           "settings": {
-            "collection": "tumblers-mugs",
+            "collection": "kawaii-stickers-washi-tapes",
             "title": "",
             "card_bg": "#eaf3e9"
           }
@@ -238,7 +257,7 @@
         "tile_9": {
           "type": "collection",
           "settings": {
-            "collection": "calculators",
+            "collection": "colours-highlighters",
             "title": "",
             "card_bg": "#fdf0e6"
           }
@@ -609,31 +628,34 @@
         "edit_1": {
           "type": "edit_card",
           "settings": {
-            "title": "The collecting shelf",
-            "text": "Little surprises and keepsakes worth hunting for.",
-            "link_text": "Shop the edit →",
-            "link": "",
-            "overlay_opacity": 65
+            "image": "shopify://shop_images/Pastel_Stationery_Collection_Display.png",
+            "title": "The little thoughts",
+            "text": "Big ideas, little notes, and everything in between.",
+            "link_text": "Shop the collection →",
+            "link": "shopify://collections/journals-spiral-notebooks",
+            "overlay_opacity": 50
           }
         },
         "edit_2": {
           "type": "edit_card",
           "settings": {
+            "image": "shopify://shop_images/Pastel_Robot_Desk_Organisers.png",
             "title": "The happy desk",
             "text": "A fresh little reason to love your to-do list.",
-            "link_text": "Shop the edit →",
-            "link": "",
-            "overlay_opacity": 65
+            "link_text": "Shop the collection →",
+            "link": "shopify://collections/desk-decor",
+            "overlay_opacity": 50
           }
         },
         "edit_3": {
           "type": "edit_card",
           "settings": {
-            "title": "The cozy corner",
-            "text": "Plush friends made for everyday company.",
-            "link_text": "Shop the edit →",
-            "link": "",
-            "overlay_opacity": 65
+            "image": "shopify://shop_images/Pastel_Cherry_Blossom_Hair_Accessories.png",
+            "title": "The finishing touch",
+            "text": "Little details that make every hairstyle special.",
+            "link_text": "Shop the collection →",
+            "link": "shopify://collections/hair-accessories",
+            "overlay_opacity": 50
           }
         }
       },
@@ -651,7 +673,8 @@
         "subheading": "Something to scribble with, something to hug, something to collect.",
         "subheading_color": "#5c534e",
         "header_alignment": "left",
-        "show_mascot": false,
+        "show_mascot": true,
+        "mascot_image": "shopify://shop_images/mascot-christmas.png",
         "mascot_size": 110,
         "animate_mascot": true,
         "color_scheme": "scheme-1",
@@ -850,27 +873,29 @@
         "icon_color": "#2c221e",
         "icon_size": 26,
         "custom_icon_svg": "",
-        "eyebrow": "A LITTLE JOY, WRAPPED UP",
-        "heading": "Little treats for",
-        "heading_highlight": "every mood.",
+        "eyebrow": "READY, SET, PLAY!",
+        "heading": "Little rides for",
+        "heading_highlight": "big adventures.",
         "heading_size_desktop": 44,
         "heading_size_mobile": 30,
-        "text": "<p>For the thank-yous, the just-becauses, and the days that need something sweet. There's always a reason to treat someone (including you).</p>",
+        "text": "<p>From speedy remote-control cars to iconic Hot Wheels rides, bring home the thrill of racing, collecting, and endless fun.</p>",
         "text_size": 15,
         "show_button": true,
-        "button_label": "Find the perfect gift",
+        "button_label": "Explore the collection",
         "button_link": "",
         "show_button_arrow": true,
         "button_style": "solid",
         "button_bg_color": "#d32f2f",
         "button_text_color": "#ffffff",
         "button_hover_bg_color": "#b71c1c",
+        "image": "shopify://shop_images/R_C_Cars_Hot_Wheels_Showcase.png",
         "image_alt": "Little treats for every mood - cute gift box",
         "image_fit": "cover",
         "image_min_height_desktop": 440,
         "image_min_height_mobile": 290,
         "show_mascot": false,
-        "mascot_animation": "mascot-bob",
+        "mascot_image": "shopify://shop_images/mascot-christmas.png",
+        "mascot_animation": "mascot-peek",
         "mascot_width": 105,
         "padding_top": 48,
         "padding_bottom": 48
@@ -1056,6 +1081,7 @@
         "link_url": "https://instagram.com/",
         "caption": "A peek at our little world — preview product imagery, not Instagram posts.",
         "show_mascot": true,
+        "mascot_image": "shopify://shop_images/mascot-christmas.png",
         "mascot_width": 115,
         "color_scheme": "scheme-1",
         "custom_outer_bg_color": "",

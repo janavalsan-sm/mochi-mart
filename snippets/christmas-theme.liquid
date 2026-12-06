@@ -1,0 +1,799 @@
+{%- doc -%}
+  Renders site-wide Christmas animations (snowfall & sparkles canvas,
+  twinkling holiday fairy lights garland, and Mochi Mart's animated
+  Christmas bunny-hoodie character companion).
+{%- enddoc -%}
+
+{% if settings.enable_christmas_mode %}
+  {% liquid
+    assign snow_density = settings.christmas_snow_intensity | default: 'medium'
+    assign show_lights = settings.enable_christmas_lights
+    assign show_character = settings.enable_christmas_character
+    assign greeting_text = settings.christmas_character_message | default: 'Happy Holidays! Cute gifts await'
+    assign character_link = settings.christmas_character_link | default: routes.all_products_collection_url
+  %}
+
+  <div
+    id="mochi-xmas-root"
+    class="mochi-xmas-root"
+    data-skip-node-update
+    data-snow-density="{{ snow_density }}"
+  >
+    {%- comment -%} 1. Full-screen Snowfall & Sparkle Canvas {%- endcomment -%}
+    <canvas
+      id="mochi-xmas-snow"
+      class="mochi-xmas-snow"
+      aria-hidden="true"
+    ></canvas>
+
+    {%- comment -%} 2. Twinkling Holiday Fairy Lights along Header Edge {%- endcomment -%}
+    {% if show_lights %}
+      <div
+        id="mochi-xmas-garland"
+        class="mochi-xmas-garland"
+        aria-hidden="true"
+      >
+        <svg class="mochi-xmas-garland__wire" viewBox="0 0 1200 18" preserveAspectRatio="none">
+          <path
+            d="M0,2 Q50,14 100,2 T200,2 T300,2 T400,2 T500,2 T600,2 T700,2 T800,2 T900,2 T1000,2 T1100,2 T1200,2"
+            fill="none"
+            stroke="rgba(44, 30, 25, 0.28)"
+            stroke-width="1.8"
+          />
+        </svg>
+        <ul class="mochi-xmas-lights">
+          {%- assign bulb_colors = '#D32F2F,#2E7D32,#F59E0B,#FF8A9E,#3B82F6,#D32F2F,#F59E0B,#2E7D32,#FF8A9E,#D32F2F,#F59E0B,#2E7D32,#3B82F6,#D32F2F,#F59E0B,#2E7D32,#FF8A9E,#D32F2F,#F59E0B,#2E7D32' | split: ',' -%}
+          {%- for color in bulb_colors -%}
+            <li
+              class="mochi-xmas-bulb"
+              style="--bulb-color: {{ color }}; --bulb-delay: {{ forloop.index0 | times: 0.22 }}s;"
+            >
+              <span class="mochi-xmas-bulb__cap"></span>
+              <span class="mochi-xmas-bulb__glow"></span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {% endif %}
+
+    {%- comment -%} 3. Animated Mochi Mart Christmas Character Companion {%- endcomment -%}
+    {% if show_character %}
+      <div
+        id="mochi-xmas-companion"
+        class="mochi-xmas-companion"
+        role="complementary"
+        aria-label="Mochi Mart Holiday Greeting"
+      >
+        <div class="mochi-xmas-speech" id="mochi-xmas-speech" role="status" aria-live="polite">
+          <a href="{{ character_link }}" class="mochi-xmas-speech__link">
+            <span class="mochi-xmas-speech__text" id="mochi-xmas-speech-text">{{ greeting_text | escape }}</span>
+            <span class="mochi-xmas-speech__sparkle" aria-hidden="true">🎄</span>
+          </a>
+          <button
+            type="button"
+            class="mochi-xmas-close"
+            id="mochi-xmas-close"
+            aria-label="Hide holiday character"
+            title="Hide holiday mascot"
+          >
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 2l8 8M10 2l-8 8"/>
+            </svg>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="mochi-xmas-char-btn"
+          id="mochi-xmas-char-btn"
+          aria-label="Mochi holiday mascot — tap for festive snow sparkle"
+        >
+          <span class="mochi-xmas-char__sparkles" aria-hidden="true">
+            <svg class="mochi-xmas-star mochi-xmas-star--1" width="14" height="14" viewBox="0 0 24 24" fill="#F59E0B">
+              <path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/>
+            </svg>
+            <svg class="mochi-xmas-star mochi-xmas-star--2" width="11" height="11" viewBox="0 0 24 24" fill="#D32F2F">
+              <path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/>
+            </svg>
+            <svg class="mochi-xmas-star mochi-xmas-star--3" width="10" height="10" viewBox="0 0 24 24" fill="#2E7D32">
+              <path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/>
+            </svg>
+          </span>
+
+          <span class="mochi-xmas-char__figure">
+            <img
+              src="{{ 'mascot-christmas.png' | asset_url }}"
+              alt=""
+              width="360"
+              height="472"
+              loading="lazy"
+              class="mochi-xmas-char__img"
+            >
+
+            {%- comment -%} Cute Festive Gift Box Accent beside feet {%- endcomment -%}
+            <svg
+              class="mochi-xmas-gift"
+              viewBox="0 0 44 44"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <rect x="6" y="16" width="32" height="24" rx="5" fill="#D32F2F" stroke="#572427" stroke-width="2.6"/>
+              <rect x="4" y="11" width="36" height="8" rx="3.5" fill="#E53935" stroke="#572427" stroke-width="2.6"/>
+              <rect x="19" y="11" width="6" height="29" fill="#FFF1CC" stroke="#572427" stroke-width="2"/>
+              <path d="M22 11 C17 4, 9 6, 13 11 Z" fill="#2E7D32" stroke="#572427" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M22 11 C27 4, 35 6, 31 11 Z" fill="#2E7D32" stroke="#572427" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+          </span>
+
+        </button>
+      </div>
+    {% endif %}
+  </div>
+
+  <script>
+    (function () {
+      const root = document.getElementById('mochi-xmas-root');
+      if (!root) return;
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const DISMISS_KEY = 'mochi-xmas-companion-dismissed';
+
+      // 1. Keep twinkling lights aligned beneath the sticky header bar
+      const garland = document.getElementById('mochi-xmas-garland');
+      function updateGarlandTop() {
+        if (!garland) return;
+        const headerRow =
+          document.querySelector('#header-component .header__row--top') ||
+          document.getElementById('header-component');
+        if (!headerRow) {
+          root.style.setProperty('--xmas-header-bottom', '0px');
+          return;
+        }
+        const rect = headerRow.getBoundingClientRect();
+        const topPx = Math.max(0, Math.round(rect.bottom));
+        root.style.setProperty('--xmas-header-bottom', topPx + 'px');
+      }
+
+      if (garland) {
+        let rafPending = false;
+        const scheduleGarlandUpdate = () => {
+          if (rafPending) return;
+          rafPending = true;
+          requestAnimationFrame(() => {
+            rafPending = false;
+            updateGarlandTop();
+          });
+        };
+
+        updateGarlandTop();
+        window.addEventListener('scroll', scheduleGarlandUpdate, { passive: true });
+        window.addEventListener('resize', scheduleGarlandUpdate, { passive: true });
+        document.querySelector('.page-wrapper')?.addEventListener('scroll', scheduleGarlandUpdate, { passive: true });
+
+        const headerEl = document.getElementById('header-component');
+        if (headerEl && typeof ResizeObserver === 'function') {
+          new ResizeObserver(scheduleGarlandUpdate).observe(headerEl);
+        }
+      }
+
+      // 2. Character Companion Interactions (dismiss + cycle greetings + snow burst)
+      const companion = document.getElementById('mochi-xmas-companion');
+      const closeBtn = document.getElementById('mochi-xmas-close');
+      const charBtn = document.getElementById('mochi-xmas-char-btn');
+      const speechTextEl = document.getElementById('mochi-xmas-speech-text');
+
+      if (companion) {
+        try {
+          if (sessionStorage.getItem(DISMISS_KEY) === '1') {
+            companion.classList.add('is-dismissed');
+          }
+        } catch (_) {}
+
+        closeBtn?.addEventListener('click', (event) => {
+          event.stopPropagation();
+          companion.classList.add('is-dismissed');
+          try {
+            sessionStorage.setItem(DISMISS_KEY, '1');
+          } catch (_) {}
+        });
+      }
+
+      const defaultGreeting = speechTextEl?.textContent?.trim() || 'Happy Holidays! Cute gifts await';
+      const festiveGreetings = [
+        defaultGreeting,
+        'Merry Mochi Christmas!',
+        'Unwrap cozy plush & stationery!',
+        'Snowy wishes from Mochi Mart!'
+      ];
+      let greetingIdx = 0;
+
+      // 3. Canvas Snowfall + Festive Sparkles
+      const canvas = document.getElementById('mochi-xmas-snow');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const density = root.dataset.snowDensity || 'medium';
+      const baseDesktopCount = density === 'gentle' ? 28 : density === 'magical' ? 82 : 52;
+      const palette = ['#FFFFFF', '#FFFFFF', '#FFF7E8', '#FFE5E3', '#FDE68A'];
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let flakes = [];
+      let bursts = [];
+      let animId = null;
+
+      function getTargetCount() {
+        return window.innerWidth < 750 ? Math.round(baseDesktopCount * 0.55) : baseDesktopCount;
+      }
+
+      function createFlake(startTop) {
+        const isSparkle = Math.random() < 0.2;
+        return {
+          x: Math.random() * width,
+          y: startTop ? -Math.random() * 40 : Math.random() * height,
+          r: isSparkle ? 1.8 + Math.random() * 2.4 : 1.5 + Math.random() * 3.2,
+          vy: 0.45 + Math.random() * 1.15,
+          vx: (Math.random() - 0.5) * 0.35,
+          swayAmp: 0.35 + Math.random() * 0.65,
+          swayFreq: 0.008 + Math.random() * 0.015,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.42 + Math.random() * 0.5,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          isSparkle,
+          rot: Math.random() * Math.PI,
+          rotSpeed: (Math.random() - 0.5) * 0.03
+        };
+      }
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const target = getTargetCount();
+        while (flakes.length < target) flakes.push(createFlake(false));
+        if (flakes.length > target) flakes.length = target;
+      }
+
+      function drawStar(x, y, radius, rotation, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          ctx.lineTo(Math.cos(angle) * radius * 1.4, Math.sin(angle) * radius * 1.4);
+          ctx.lineTo(
+            Math.cos(angle + Math.PI / 4) * radius * 0.42,
+            Math.sin(angle + Math.PI / 4) * radius * 0.42
+          );
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function spawnBurst(originX, originY, count) {
+        const burstColors = ['#FFFFFF', '#FFE5E3', '#F59E0B', '#D32F2F', '#A7F3D0'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.4 + Math.random() * 3.4;
+          bursts.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.4,
+            r: 2 + Math.random() * 3,
+            life: 1,
+            decay: 0.018 + Math.random() * 0.014,
+            color: burstColors[i % burstColors.length],
+            rot: Math.random() * Math.PI,
+            isStar: i % 2 === 0
+          });
+        }
+      }
+
+      function tick() {
+        if (document.hidden || reducedMotion.matches) {
+          animId = null;
+          ctx.clearRect(0, 0, width, height);
+          return;
+        }
+
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.phase += f.swayFreq;
+          f.x += f.vx + Math.sin(f.phase) * f.swayAmp;
+          f.y += f.vy;
+          f.rot += f.rotSpeed;
+
+          if (f.y > height + 12) {
+            flakes[i] = createFlake(true);
+            continue;
+          }
+          if (f.x > width + 10) f.x = -10;
+          if (f.x < -10) f.x = width + 10;
+
+          if (f.isSparkle) {
+            drawStar(f.x, f.y, f.r, f.rot, f.color, f.alpha);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = f.alpha;
+            ctx.fillStyle = f.color;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.05;
+          b.life -= b.decay;
+          b.rot += 0.06;
+
+          if (b.life <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+
+          if (b.isStar) {
+            drawStar(b.x, b.y, b.r * 1.15, b.rot, b.color, b.life);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = b.life;
+            ctx.fillStyle = b.color;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        animId = requestAnimationFrame(tick);
+      }
+
+      function startSnow() {
+        if (reducedMotion.matches || document.hidden || animId !== null) return;
+        resizeCanvas();
+        animId = requestAnimationFrame(tick);
+      }
+
+      charBtn?.addEventListener('click', () => {
+        if (speechTextEl) {
+          greetingIdx = (greetingIdx + 1) % festiveGreetings.length;
+          speechTextEl.textContent = festiveGreetings[greetingIdx];
+        }
+        if (!reducedMotion.matches) {
+          const rect = charBtn.getBoundingClientRect();
+          spawnBurst(rect.left + rect.width * 0.5, rect.top + rect.height * 0.35, 22);
+          startSnow();
+        }
+      });
+
+      let lastMoveSparkle = 0;
+      document.addEventListener(
+        'pointermove',
+        (event) => {
+          if (reducedMotion.matches || event.pointerType !== 'mouse') return;
+          const now = performance.now();
+          if (now - lastMoveSparkle < 120) return;
+          lastMoveSparkle = now;
+          if (bursts.length < 40) {
+            spawnBurst(event.clientX, event.clientY, 1);
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) startSnow();
+      });
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) {
+          if (animId !== null) {
+            cancelAnimationFrame(animId);
+            animId = null;
+          }
+          ctx.clearRect(0, 0, width, height);
+        } else {
+          startSnow();
+        }
+      });
+
+      startSnow();
+    })();
+  </script>
+{% endif %}
+
+{% stylesheet %}
+  .mochi-xmas-root {
+    --xmas-header-bottom: 104px;
+  }
+
+  /* 1. Full-screen Snowfall Canvas */
+  .mochi-xmas-snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 15;
+  }
+
+  /* 2. Twinkling Holiday Fairy Lights */
+  .mochi-xmas-garland {
+    position: fixed;
+    top: var(--xmas-header-bottom, 104px);
+    left: 0;
+    right: 0;
+    height: 22px;
+    pointer-events: none;
+    z-index: 11;
+    overflow: hidden;
+    opacity: 0.92;
+    transition: opacity 0.2s ease;
+  }
+
+  .mochi-xmas-garland__wire {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    display: block;
+  }
+
+  .mochi-xmas-lights {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    list-style: none;
+    margin: 0;
+    padding: 0 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mochi-xmas-bulb {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: top center;
+  }
+
+  .mochi-xmas-bulb:nth-child(even) {
+    margin-top: 2px;
+  }
+
+  .mochi-xmas-bulb__cap {
+    width: 5px;
+    height: 4px;
+    border-radius: 1px;
+    background-color: #2c1e19;
+    display: block;
+  }
+
+  .mochi-xmas-bulb__glow {
+    width: 7px;
+    height: 10px;
+    border-radius: 50% 50% 55% 55%;
+    background-color: var(--bulb-color, #d32f2f);
+    display: block;
+    box-shadow: 0 0 8px 1px var(--bulb-color, #d32f2f);
+    animation: mochiBulbTwinkle 2.4s ease-in-out infinite;
+    animation-delay: var(--bulb-delay, 0s);
+  }
+
+  @keyframes mochiBulbTwinkle {
+    0%,
+    100% {
+      opacity: 0.95;
+      transform: scale(1);
+      filter: brightness(1.1);
+    }
+    50% {
+      opacity: 0.45;
+      transform: scale(0.88);
+      filter: brightness(0.85);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .mochi-xmas-bulb:nth-child(n + 13) {
+      display: none;
+    }
+  }
+
+  /* 3. Floating Animated Christmas Character Companion */
+  .mochi-xmas-companion {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .mochi-xmas-companion.is-dismissed {
+    display: none !important;
+  }
+
+  /* Hide smoothly when any drawer, modal, or mobile menu is open */
+  body:has(dialog[open]) .mochi-xmas-companion,
+  body:has(.menu-open) .mochi-xmas-companion,
+  html[scroll-lock] .mochi-xmas-companion {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+  }
+
+  /* Lift above sticky add-to-cart bar on product pages when stuck */
+  body:has(sticky-add-to-cart[data-variant-available='true'] .sticky-add-to-cart__bar[data-stuck='true']) .mochi-xmas-companion {
+    bottom: 92px;
+  }
+
+  .mochi-xmas-speech {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #ffffff;
+    color: #2c1e19;
+    border: 1.5px solid rgba(211, 47, 47, 0.22);
+    border-radius: 999px;
+    padding: 6px 10px 6px 13px;
+    box-shadow: 0 8px 24px -6px rgba(44, 30, 25, 0.16);
+    pointer-events: auto;
+    max-width: 245px;
+    animation: mochiSpeechFloat 4s ease-in-out infinite;
+  }
+
+  .mochi-xmas-speech::after {
+    content: '';
+    position: absolute;
+    left: 26px;
+    bottom: -6px;
+    width: 10px;
+    height: 10px;
+    background-color: #ffffff;
+    border-right: 1.5px solid rgba(211, 47, 47, 0.22);
+    border-bottom: 1.5px solid rgba(211, 47, 47, 0.22);
+    transform: rotate(45deg);
+  }
+
+  .mochi-xmas-speech__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: #2c1e19;
+    font-family: 'Fredoka', 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .mochi-xmas-speech__link:hover {
+    color: #d32f2f;
+  }
+
+  .mochi-xmas-close {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: #ffe5e3;
+    color: #b71c1c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .mochi-xmas-close:hover {
+    background: #d32f2f;
+    color: #ffffff;
+    transform: scale(1.08);
+  }
+
+  .mochi-xmas-char-btn {
+    position: relative;
+    background: transparent;
+    border: none;
+    padding: 8px 10px 4px;
+    margin: 0;
+    cursor: pointer;
+    pointer-events: auto;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .mochi-xmas-char-btn:hover {
+    transform: scale(1.06) translateY(-3px);
+  }
+
+  .mochi-xmas-char-btn:active {
+    transform: scale(0.95);
+  }
+
+  .mochi-xmas-char-btn:focus-visible,
+  .mochi-xmas-close:focus-visible,
+  .mochi-xmas-speech__link:focus-visible {
+    outline: 2px solid #d32f2f;
+    outline-offset: 2px;
+    border-radius: 999px;
+  }
+
+  .mochi-xmas-char__figure {
+    position: relative;
+    width: 82px;
+    aspect-ratio: 360 / 472;
+    display: block;
+    z-index: 2;
+    animation: mochiXmasCheer 3.2s ease-in-out infinite;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 6px 12px rgba(44, 30, 25, 0.16));
+  }
+
+  .mochi-xmas-char__img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  .mochi-xmas-gift {
+    position: absolute;
+    right: -14px;
+    bottom: 2px;
+    width: 30px;
+    height: 30px;
+    z-index: 3;
+    transform: rotate(6deg);
+    animation: mochiGiftWiggle 2.8s ease-in-out infinite;
+  }
+
+
+
+  .mochi-xmas-char__sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .mochi-xmas-star {
+    position: absolute;
+    animation: mochiStarPulse 2.2s ease-in-out infinite;
+  }
+
+  .mochi-xmas-star--1 {
+    top: 4px;
+    left: -4px;
+    animation-delay: 0s;
+  }
+
+  .mochi-xmas-star--2 {
+    top: 14px;
+    right: -6px;
+    animation-delay: 0.7s;
+  }
+
+  .mochi-xmas-star--3 {
+    bottom: 24px;
+    left: -8px;
+    animation-delay: 1.3s;
+  }
+
+  @keyframes mochiXmasCheer {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-1.5deg);
+    }
+    50% {
+      transform: translateY(-7px) rotate(2deg);
+    }
+  }
+
+  @keyframes mochiGiftWiggle {
+    0%,
+    100% {
+      transform: rotate(6deg) scale(1);
+    }
+    50% {
+      transform: rotate(12deg) scale(1.06);
+    }
+  }
+
+  @keyframes mochiStarPulse {
+    0%,
+    100% {
+      opacity: 0.95;
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(0.65) rotate(20deg);
+    }
+  }
+
+  @keyframes mochiSpeechFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .mochi-xmas-companion {
+      left: 10px;
+      bottom: 12px;
+      gap: 6px;
+    }
+
+    .mochi-xmas-char__figure {
+      width: 62px;
+    }
+
+    .mochi-xmas-gift {
+      width: 24px;
+      height: 24px;
+      right: -10px;
+    }
+
+ 
+
+    .mochi-xmas-speech {
+      max-width: 195px;
+      padding: 5px 8px 5px 11px;
+    }
+
+    .mochi-xmas-speech__link {
+      font-size: 11.5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mochi-xmas-snow,
+    .mochi-xmas-bulb__glow,
+    .mochi-xmas-char__figure,
+    .mochi-xmas-gift,
+    .mochi-xmas-star,
+    .mochi-xmas-speech {
+      animation: none !important;
+    }
+
+    .mochi-xmas-snow {
+      display: none;
+    }
+  }
+{% endstylesheet %}
