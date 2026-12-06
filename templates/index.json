@@ -156,7 +156,7 @@
         "show_top_border": false,
         "show_bottom_border": true,
         "border_color": "#f0ece4",
-        "padding_top": 10,
+        "padding_top": 0,
         "padding_bottom": 18
       }
     },
@@ -993,43 +993,49 @@
         "moment_1": {
           "type": "image",
           "settings": {
-            "alt_text": "Cute crystal pens",
-            "link": ""
+            "image": "shopify://shop_images/938810433_18160448569587408_7746231566553369556_n.webp",
+            "alt_text": "",
+            "link": "https://www.instagram.com/p/DgW3_wCnfDx/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
           }
         },
         "moment_2": {
           "type": "image",
           "settings": {
-            "alt_text": "Bunny and cat pens",
-            "link": ""
+            "image": "shopify://shop_images/914498771_18159008452587408_537475722700442938_n.jpg",
+            "alt_text": "",
+            "link": "https://www.instagram.com/p/DgAarcRHfJY/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA=="
           }
         },
         "moment_3": {
           "type": "image",
           "settings": {
-            "alt_text": "Pink fluffy plush",
-            "link": ""
+            "image": "shopify://shop_images/941671509_18160803832587408_6966770814697459126_n.jpg",
+            "alt_text": "",
+            "link": "https://www.instagram.com/p/DgcxYrcoWr8/?utm_source=ig_web_copy_link&fqnt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
           }
         },
         "moment_4": {
           "type": "image",
           "settings": {
-            "alt_text": "Pink gift set box",
-            "link": ""
+            "image": "shopify://shop_images/937541359_18160790452587408_4333800433745658253_n.jpg",
+            "alt_text": "",
+            "link": "https://www.instagram.com/p/Dgcn8q5I-P-/?utm_source=ig_web_copy_link&avpt=MzRlODBiNWFlZA=="
           }
         },
         "moment_5": {
           "type": "image",
           "settings": {
-            "alt_text": "Hooded bunny plush",
-            "link": ""
+            "image": "shopify://shop_images/944035089_18160954531587408_8437686743777899945_n.jpg",
+            "alt_text": "",
+            "link": "https://www.instagram.com/p/DgfYZ6HI7-j/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
           }
         },
         "moment_6": {
           "type": "image",
           "settings": {
-            "alt_text": "Pastel washi tape & stickers",
-            "link": ""
+            "image": "shopify://shop_images/936697455_18160613791587408_2941974665058029476_n.jpg",
+            "alt_text": "",
+            "link": "https://www.instagram.com/p/DgZkth5SKk4/?utm_source=ig_web_copy_link&evlk=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
           }
         }
       },
